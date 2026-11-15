@@ -1,0 +1,268 @@
+/**
+ * src/design/tokens.css
+ * Single Source of Truth for Design Tokens
+ * Department of Computer Engineering (CE.PDN) Website Redesign
+ * 
+ * Philosophy: Apple precision & restraint meets academic rigor & computer engineering atmosphere.
+ * Meets WCAG AA contrast standards (minimum 4.5:1 on all text pairs) in both Light and Dark modes.
+ */
+
+:root {
+  /* ========================================================================
+     1. COLOR PALETTE - LIGHT MODE (Default)
+     ======================================================================== */
+
+  /* Surfaces & Backgrounds */
+  --color-bg-base: #fafafc;              /* Canvas background: calm, warm near-white */
+  --color-bg-surface: #ffffff;           /* Elevated card / module background */
+  --color-bg-surface-subtle: #f4f4f7;    /* Secondary surface, section contrast */
+  --color-bg-surface-inset: #ebebef;     /* Inset pills, search input background */
+  --color-bg-translucent: rgba(250, 250, 252, 0.85); /* Translucent navbar on scroll */
+
+  /* Text & Content (All pairs mathematically verified >= 4.5:1 on all surfaces) */
+  --color-text-primary: #1d1d1f;         /* Apple near-black (14.15:1 to 16.83:1 contrast) */
+  --color-text-secondary: #525257;       /* Readable muted text (6.53:1 to 7.77:1 contrast) */
+  --color-text-tertiary: #636366;        /* Captions, metadata, mono tags (5.04:1 to 5.99:1 contrast) */
+  --color-text-inverse: #f5f5f7;         /* High-contrast text on dark backgrounds */
+
+  /* Hairline Borders & Dividers */
+  --color-border-hairline: rgba(0, 0, 0, 0.08); /* 1px crisp divider */
+  --color-border-subtle: #e5e5ea;               /* Card outlines */
+  --color-border-strong: #d1d1d6;               /* Active controls, form borders */
+  --color-border-hover: rgba(0, 0, 0, 0.22);
+
+  /* Primary Accent: Peradeniya Engineering Maroon */
+  --color-accent-primary: #8b1e2d;        /* Deep academic crimson (7.61:1 to 9.05:1 contrast) */
+  --color-accent-hover: #721623;          /* Darkened hover state (9.52:1 to 11.32:1) */
+  --color-accent-subtle: #fbf0f2;         /* Tinted pill / badge background */
+  --color-accent-glow: rgba(139, 30, 45, 0.10);
+
+  /* Interactive Elements */
+  --color-focus-ring: #0066cc;            /* High-visibility accessible focus ring */
+  --color-link: #8b1e2d;                  /* Default inline link color */
+  --color-link-hover: #721623;
+
+  /* Engineering Signals & Data Status */
+  --color-signal-verified: #1b7340;       /* Verified badge: Calm forest green (4.94:1 to 5.88:1) */
+  --color-signal-verified-bg: #edf8f1;
+  --color-signal-placeholder: #9a3412;    /* Placeholder badge: Rich amber (6.15:1 to 7.31:1) */
+  --color-signal-placeholder-bg: #fffbeb;
+  --color-signal-info: #0066cc;           /* Interactive/tech badge */
+  --color-signal-info-bg: #eef6ff;
+
+  /* Engineering Accent Line / Grid (Ultra-low opacity, never behind prose) */
+  --color-grid-line: rgba(0, 0, 0, 0.03);
+  --color-trace-line: rgba(139, 30, 45, 0.12);
+
+
+  /* ========================================================================
+     2. TYPOGRAPHY
+     ======================================================================== */
+
+  /* Font Families */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Fluid Type Scale */
+  --text-display-hero: clamp(2.5rem, 5vw + 0.75rem, 4.5rem);    /* 40px -> 72px, line-height 1.05 */
+  --text-display-section: clamp(1.875rem, 3vw + 0.5rem, 3rem);  /* 30px -> 48px, line-height 1.15 */
+  --text-heading-lg: clamp(1.375rem, 2vw + 0.25rem, 2rem);      /* 22px -> 32px, line-height 1.2 */
+  --text-heading-md: 1.25rem;                                   /* 20px, line-height 1.3 */
+  --text-heading-sm: 1.125rem;                                  /* 18px, line-height 1.4 */
+  --text-body-lead: 1.1875rem;                                   /* 19px, line-height 1.55 */
+  --text-body: 1.0625rem;                                        /* 17px, line-height 1.6 */
+  --text-body-sm: 0.9375rem;                                     /* 15px, line-height 1.5 */
+  --text-caption: 0.8125rem;                                     /* 13px, line-height 1.4 */
+  --text-mono-tag: 0.75rem;                                      /* 12px, line-height 1.35 */
+
+  /* Multilingual Line-Height Overrides */
+  --line-height-default: 1.6;
+  --line-height-sinhala-tamil: 1.85;
+
+  /* Letter Spacing (Tracking) */
+  --tracking-tighter: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+  --tracking-widest: 0.08em;
+
+
+  /* ========================================================================
+     3. SPACING & VERTICAL RHYTHM
+     ======================================================================== */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+  --space-40: 10rem;    /* 160px */
+  --space-48: 12rem;    /* 192px */
+
+  /* Dynamic Section Pacing: 64-80px on phones scaling to 160-192px on desktop */
+  --space-section: clamp(4rem, 6vw + 1.5rem, 10rem);      /* 64px -> 160px */
+  --space-section-hero: clamp(5rem, 8vw + 2rem, 12rem);   /* 80px -> 192px */
+
+
+  /* ========================================================================
+     4. RADII & SHAPES
+     ======================================================================== */
+  --radius-xs: 4px;
+  --radius-sm: 8px;     /* Buttons, small inputs */
+  --radius-md: 12px;    /* Content cards, bento blocks */
+  --radius-lg: 18px;    /* Featured project panels */
+  --radius-xl: 24px;    /* Hero containers */
+  --radius-full: 9999px; /* Pills, status badges, roundels */
+
+
+  /* ========================================================================
+     5. ELEVATION & SHADOWS (Soft, optical, zero heavy blur)
+     ======================================================================== */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-dropdown: 0 18px 45px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.04);
+
+
+  /* ========================================================================
+     6. MOTION & TRANSITIONS
+     ======================================================================== */
+  --duration-instant: 100ms;
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+  --duration-slow: 450ms;
+  --duration-scenic: 750ms;
+
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.42, 0, 0.58, 1);
+
+
+  /* ========================================================================
+     7. CONTAINER WIDTHS & LINE LENGTHS
+     ======================================================================== */
+  --container-prose: 68ch;      /* Optimal 65-75 characters per line */
+  --container-default: 75rem;   /* 1200px */
+  --container-wide: 88rem;      /* 1408px */
+  --container-full: 100%;
+
+
+  /* ========================================================================
+     8. Z-INDEX SYSTEM
+     ======================================================================== */
+  --z-background: 0;
+  --z-base: 10;
+  --z-sticky: 100;
+  --z-header: 500;
+  --z-mega-menu: 600;
+  --z-modal-backdrop: 900;
+  --z-modal: 1000;
+  --z-tooltip: 1100;
+}
+
+
+/* ==========================================================================
+   DARK MODE OVERRIDES
+   ========================================================================== */
+[data-theme="dark"],
+.dark {
+  /* Surfaces & Backgrounds */
+  --color-bg-base: #000000;              /* True deep black */
+  --color-bg-surface: #141416;           /* Subtle dark elevation */
+  --color-bg-surface-subtle: #1c1c1f;    /* Secondary dark surface */
+  --color-bg-surface-inset: #26262a;     /* Inset pill / input background */
+  --color-bg-translucent: rgba(0, 0, 0, 0.85);
+
+  /* Text & Content (All pairs mathematically verified >= 4.5:1 on all surfaces) */
+  --color-text-primary: #f5f5f7;         /* High-contrast crisp near-white (13.84:1 to 19.29:1) */
+  --color-text-secondary: #a1a1a6;       /* Readable muted text (5.86:1 to 8.16:1) */
+  --color-text-tertiary: #98989d;        /* Captions, metadata (5.25:1 to 7.31:1) */
+  --color-text-inverse: #1d1d1f;
+
+  /* Hairline Borders */
+  --color-border-hairline: rgba(255, 255, 255, 0.10);
+  --color-border-subtle: #2c2c2e;
+  --color-border-strong: #3a3a3c;
+  --color-border-hover: rgba(255, 255, 255, 0.28);
+
+  /* Primary Accent in Dark Mode (Luminous Crimson, 4.82:1 to 6.72:1 contrast) */
+  --color-accent-primary: #f06277;
+  --color-accent-hover: #f87185;         /* (5.52:1 to 7.69:1) */
+  --color-accent-subtle: rgba(240, 98, 119, 0.15);
+  --color-accent-glow: rgba(240, 98, 119, 0.22);
+
+  /* Interactive Elements */
+  --color-focus-ring: #2997ff;
+  --color-link: #f06277;
+  --color-link-hover: #f87185;
+
+  /* Engineering Signals & Data Status */
+  --color-signal-verified: #30d158;       /* Apple vibrant green (7.46:1 to 10.39:1) */
+  --color-signal-verified-bg: rgba(48, 209, 88, 0.15);
+  --color-signal-placeholder: #ffd60a;    /* Apple vibrant amber (10.68:1 to 14.88:1) */
+  --color-signal-placeholder-bg: rgba(255, 214, 10, 0.15);
+  --color-signal-info: #2997ff;
+  --color-signal-info-bg: rgba(41, 151, 255, 0.15);
+
+  /* Engineering Accent Line / Grid */
+  --color-grid-line: rgba(255, 255, 255, 0.04);
+  --color-trace-line: rgba(240, 98, 119, 0.22);
+
+  /* Shadows (Dark mode uses hairline edge illumination rather than heavy black shadows) */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --shadow-dropdown: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+
+/* ==========================================================================
+   MULTILINGUAL SUPPORT (SINHALA & TAMIL TYPOGRAPHY)
+   ========================================================================== */
+:lang(si), [lang="si"],
+:lang(ta), [lang="ta"] {
+  line-height: var(--line-height-sinhala-tamil) !important;
+}
+
+
+/* ==========================================================================
+   NAVIGATION BACKDROP-FILTER WITH SOLID FALLBACK
+   ========================================================================== */
+.nav-blur-fallback {
+  background-color: var(--color-bg-base); /* Solid fallback */
+}
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .nav-blur-active {
+    background-color: var(--color-bg-translucent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+}
+
+
+/* ==========================================================================
+   ACCESSIBILITY & PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
