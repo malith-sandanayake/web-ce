@@ -176,18 +176,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Interactive Research Area Tabs
+  // 4. Interactive Research Area Tabs (with Framer-style crossfade)
   const researchTabs = document.querySelectorAll(".research-tab");
+  const researchPanel = document.getElementById("research-panel");
   const rBadge = document.getElementById("research-badge");
   const rTitle = document.getElementById("research-title");
   const rText = document.getElementById("research-text");
   const rHighlights = document.getElementById("research-highlights");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let researchSwapTimer = null;
 
   researchTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const areaKey = tab.getAttribute("data-area");
       const data = RESEARCH_AREAS[areaKey];
-      if (!data) return;
+      if (!data || tab.classList.contains("is-active")) return;
 
       researchTabs.forEach((t) => {
         t.classList.remove("is-active");
@@ -196,16 +199,33 @@ document.addEventListener("DOMContentLoaded", () => {
       tab.classList.add("is-active");
       tab.setAttribute("aria-selected", "true");
 
-      if (rBadge) rBadge.textContent = data.badge;
-      if (rTitle) rTitle.textContent = data.title;
-      if (rText) rText.textContent = data.text;
-      if (rHighlights) {
-        rHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join("");
+      const applyContent = () => {
+        if (rBadge) rBadge.textContent = data.badge;
+        if (rTitle) rTitle.textContent = data.title;
+        if (rText) rText.textContent = data.text;
+        if (rHighlights) {
+          rHighlights.innerHTML = data.highlights.map((h) => `<li>${h}</li>`).join("");
+        }
+      };
+
+      if (prefersReducedMotion || !researchPanel) {
+        applyContent();
+        return;
       }
+
+      clearTimeout(researchSwapTimer);
+      researchPanel.classList.add("is-transitioning");
+      researchSwapTimer = setTimeout(() => {
+        applyContent();
+        requestAnimationFrame(() => {
+          researchPanel.classList.remove("is-transitioning");
+        });
+      }, 150);
     });
   });
 
-  // 5. Stories & Voices Carousel
+  // 5. Stories & Voices Carousel (with directional slide transition)
+  const voiceBody = document.getElementById("voice-body");
   const voiceQuote = document.getElementById("voice-quote");
   const voiceName = document.getElementById("voice-name");
   const voiceRole = document.getElementById("voice-role");
@@ -213,13 +233,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const voicePrev = document.getElementById("voice-prev");
   const voiceNext = document.getElementById("voice-next");
   let currentVoice = 0;
+  let voiceSwapTimer = null;
 
-  function renderVoice(index) {
-    currentVoice = (index + VOICES.length) % VOICES.length;
+  function renderVoice(index, direction = 1) {
+    const nextIndex = (index + VOICES.length) % VOICES.length;
+    if (nextIndex === currentVoice && voiceQuote?.textContent.trim()) return;
+    currentVoice = nextIndex;
     const item = VOICES[currentVoice];
-    if (voiceQuote) voiceQuote.textContent = item.quote;
-    if (voiceName) voiceName.textContent = item.name;
-    if (voiceRole) voiceRole.textContent = item.role;
 
     if (voiceDots) {
       voiceDots.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
@@ -227,6 +247,27 @@ document.addEventListener("DOMContentLoaded", () => {
         dot.setAttribute("aria-selected", String(idx === currentVoice));
       });
     }
+
+    const applyVoice = () => {
+      if (voiceQuote) voiceQuote.textContent = item.quote;
+      if (voiceName) voiceName.textContent = item.name;
+      if (voiceRole) voiceRole.textContent = item.role;
+    };
+
+    if (prefersReducedMotion || !voiceBody) {
+      applyVoice();
+      return;
+    }
+
+    clearTimeout(voiceSwapTimer);
+    const exitClass = direction >= 0 ? "is-exiting-next" : "is-exiting-prev";
+    voiceBody.classList.remove("is-exiting-next", "is-exiting-prev");
+    voiceBody.classList.add(exitClass);
+
+    voiceSwapTimer = setTimeout(() => {
+      applyVoice();
+      voiceBody.classList.remove(exitClass);
+    }, 170);
   }
 
   if (voiceDots) {
@@ -236,11 +277,169 @@ document.addEventListener("DOMContentLoaded", () => {
       dot.className = `carousel-dot${idx === 0 ? " is-active" : ""}`;
       dot.setAttribute("aria-label", `Story ${idx + 1}`);
       dot.setAttribute("aria-selected", String(idx === 0));
-      dot.addEventListener("click", () => renderVoice(idx));
+      dot.addEventListener("click", () => renderVoice(idx, idx > currentVoice ? 1 : -1));
       voiceDots.appendChild(dot);
     });
   }
 
-  voicePrev?.addEventListener("click", () => renderVoice(currentVoice - 1));
-  voiceNext?.addEventListener("click", () => renderVoice(currentVoice + 1));
+  voicePrev?.addEventListener("click", () => renderVoice(currentVoice - 1, -1));
+  voiceNext?.addEventListener("click", () => renderVoice(currentVoice + 1, 1));
+
+  // 6. Framer-style Scroll Progress, Header Elevation & Hero Parallax
+  const siteHeader = document.getElementById("site-header");
+  const scrollProgress = document.getElementById("scroll-progress");
+  const heroOverlay = document.querySelector(".hero__overlay");
+  let scrollTicking = false;
+
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? Math.min(Math.max(scrollY / docHeight, 0), 1) : 0;
+
+    if (scrollProgress) {
+      scrollProgress.style.transform = `scaleX(${progress})`;
+    }
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-scrolled", scrollY > 36);
+    }
+    if (heroOverlay && !prefersReducedMotion && scrollY < 750) {
+      heroOverlay.style.setProperty("--hero-parallax", `${(scrollY * 0.14).toFixed(1)}px`);
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        requestAnimationFrame(updateScrollEffects);
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
+  updateScrollEffects();
+
+  // 7. Scroll-Triggered Staggered Reveal Choreography
+  const revealTargets = document.querySelectorAll(
+    ".split-intro, .subsection-heading, .section-header, .program-card, .stat-card, .research-layout__intro, .research-panel, .feature-split__card, .news-card, .voices-carousel, .resource-tile"
+  );
+
+  revealTargets.forEach((el) => {
+    el.setAttribute("data-reveal", "");
+    const parent = el.parentElement;
+    if (
+      parent &&
+      (parent.classList.contains("card-grid") ||
+        parent.classList.contains("stats-grid") ||
+        parent.classList.contains("resource-grid") ||
+        parent.classList.contains("feature-split"))
+    ) {
+      const siblingIndex = Array.from(parent.children).indexOf(el);
+      if (siblingIndex > 0) {
+        el.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 5) * 75}ms`);
+      }
+    }
+  });
+
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    revealTargets.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  // 8. Animated Stat Counters (on viewport entry)
+  const statNumbers = document.querySelectorAll(".stat-card__number[data-count]");
+  function animateCounter(el) {
+    const target = Number(el.getAttribute("data-count"));
+    if (!Number.isFinite(target)) return;
+    const rawText = el.textContent.trim();
+    const suffix = rawText.replace(/[\d.,\s]/g, "");
+
+    if (prefersReducedMotion) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+
+    const duration = 1100;
+    const start = performance.now();
+    function tick(now) {
+      const elapsed = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - elapsed, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (elapsed < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = `${target}${suffix}`;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if (statNumbers.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      statNumbers.forEach(animateCounter);
+    } else {
+      const counterObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      statNumbers.forEach((el) => counterObserver.observe(el));
+    }
+  }
+
+  // 9. Cursor-Tracked Radial Spotlight & Subtle 3D Micro-Tilt on Cards
+  const interactiveCards = document.querySelectorAll(
+    ".program-card, .news-card, .resource-tile, .feature-split__card, .stat-card"
+  );
+
+  if (!prefersReducedMotion) {
+    interactiveCards.forEach((card) => {
+      const supportsTilt =
+        card.classList.contains("program-card") ||
+        card.classList.contains("news-card") ||
+        card.classList.contains("resource-tile");
+
+      card.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mouse-x", `${x}px`);
+        card.style.setProperty("--mouse-y", `${y}px`);
+
+        if (supportsTilt) {
+          const rotateY = ((x / rect.width) - 0.5) * 4;
+          const rotateX = (0.5 - (y / rect.height)) * 4;
+          card.style.setProperty("--tilt-x", `${rotateX.toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${rotateY.toFixed(2)}deg`);
+        }
+      });
+
+      card.addEventListener("pointerleave", () => {
+        if (supportsTilt) {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
+        }
+      });
+    });
+  }
 });
