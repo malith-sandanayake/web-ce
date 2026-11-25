@@ -167,18 +167,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const sectionMap = [
-        { keys: ["academic", "degree", "course", "bsc", "msc", "phd"], target: "#academics", label: "Degree Programs" },
+        { keys: ["academic", "degree", "course", "bsc", "msc", "phd", "program"], target: "#academics", label: "Degree Programs" },
         { keys: ["research", "ai", "iot", "embedded", "security", "vision", "lab"], target: "#research", label: "Research & Impact" },
-        { keys: ["news", "seminar", "event", "internship", "github"], target: "#news", label: "News & Seminars" },
+        { keys: ["news", "seminar", "event", "internship", "oceaneyes", "idealize", "aces coders"], target: "#news", label: "What's Happening" },
+        { keys: ["resource", "feels", "faq", "mail", "project", "github", "portal"], target: "#resources", label: "Portals & Tools" },
+        { keys: ["faculty", "mentor", "aces", "community", "culture"], target: "#community", label: "Faculty & ACES Community" },
         { keys: ["voice", "story", "stories", "student", "alumni"], target: "#voices", label: "Stories & Voices" },
-        { keys: ["resource", "feels", "faq", "mail", "project"], target: "#resources", label: "PeraCom Resources" },
+        { keys: ["about", "mission", "heritage", "overview"], target: "#mission", label: "About PeraCom" },
         { keys: ["contact", "address", "phone", "email", "map"], target: "#footer", label: "Contact & Footer" },
       ];
 
       const match = sectionMap.find((item) => item.keys.some((k) => query.includes(k)));
       if (match) {
         searchFeedback.textContent = `Jumping to ${match.label}...`;
-        document.querySelector(match.target)?.scrollIntoView({ behavior: "smooth" });
+        const targetEl = document.querySelector(match.target);
+        if (targetEl?.classList.contains("accordion-item")) {
+          setAccordionState(targetEl, true);
+        }
+        targetEl?.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         searchFeedback.innerHTML = `No local section matched "${query}". Try <a href="https://www.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer">ce.pdn.ac.lk</a>.`;
       }
@@ -407,7 +413,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 7. Scroll-Triggered Staggered Reveal Choreography
   const revealTargets = document.querySelectorAll(
-    ".split-intro, .subsection-heading, .section-header, .program-card, .stat-card, .research-layout__intro, .research-panel, .feature-split__card, .news-card, .voices-carousel, .resource-tile"
+    ".section-header, .program-card, .stat-card, .research-layout__intro, .research-panel, .accordion-hub__header, .accordion-item"
   );
 
   revealTargets.forEach((el) => {
@@ -417,8 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
       parent &&
       (parent.classList.contains("card-grid") ||
         parent.classList.contains("stats-grid") ||
-        parent.classList.contains("resource-grid") ||
-        parent.classList.contains("feature-split"))
+        parent.classList.contains("accordion-stack"))
     ) {
       const siblingIndex = Array.from(parent.children).indexOf(el);
       if (siblingIndex > 0) {
@@ -528,6 +533,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // 9b. Order-of-Operations Accordions (Accessible Expand/Collapse + Deep-Link Auto-Open)
+  const accordionItems = Array.from(document.querySelectorAll(".accordion-item"));
+  const accordionToggleAll = document.getElementById("accordion-toggle-all");
+
+  function syncToggleAllButton() {
+    if (!accordionToggleAll || accordionItems.length === 0) return;
+    const allOpen = accordionItems.every((item) => item.classList.contains("is-open"));
+    accordionToggleAll.textContent = allOpen ? "Collapse all" : "Expand all";
+    accordionToggleAll.setAttribute("aria-pressed", String(allOpen));
+  }
+
+  function setAccordionState(item, shouldOpen) {
+    const trigger = item.querySelector(".accordion-trigger");
+    const panel = item.querySelector(".accordion-panel");
+    if (!trigger || !panel) return;
+
+    item.classList.toggle("is-open", shouldOpen);
+    trigger.setAttribute("aria-expanded", String(shouldOpen));
+    panel.setAttribute("aria-hidden", String(!shouldOpen));
+    if (shouldOpen) {
+      panel.removeAttribute("inert");
+    } else {
+      panel.setAttribute("inert", "");
+    }
+    syncToggleAllButton();
+  }
+
+  accordionItems.forEach((item) => {
+    const trigger = item.querySelector(".accordion-trigger");
+    trigger?.addEventListener("click", () => {
+      const isOpen = item.classList.contains("is-open");
+      setAccordionState(item, !isOpen);
+    });
+  });
+
+  accordionToggleAll?.addEventListener("click", () => {
+    const allOpen = accordionItems.every((item) => item.classList.contains("is-open"));
+    accordionItems.forEach((item) => setAccordionState(item, !allOpen));
+  });
+
+  function openAccordionForHash(hash) {
+    if (!hash || hash.length < 2) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target?.classList.contains("accordion-item")) {
+      setAccordionState(target, true);
+    }
+  }
+
+  window.addEventListener("hashchange", () => openAccordionForHash(window.location.hash));
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", () => {
+      const href = anchor.getAttribute("href");
+      if (href) openAccordionForHash(href);
+    });
+  });
+  openAccordionForHash(window.location.hash);
+
   // 10. PeraCom "See the latest from PeraCom." SqueezyImagesCanvas Carousel
   const squeezyCanvas = document.getElementById("squeezy-carousel-canvas");
   const squeezyDetailsContainer = document.getElementById("squeezy-details-container");
@@ -541,6 +603,16 @@ document.addEventListener("DOMContentLoaded", () => {
         title: "PeraCom sweeps 2026 national engineering podiums.",
         imgSrc: "assets/carousel-0-highlights-desktop.jpg",
         collapsedOffsetX: 0,
+      },
+      {
+        title: "Grok Bot Meetup Kandy hosted at PeraCom.",
+        imgSrc: "assets/grokbots.jpeg",
+        collapsedOffsetX: 60,
+      },
+      {
+        title: "Peradeniya coders shine in IEEEXtreme global challenge.",
+        imgSrc: "assets/carousel-9-ieeextreme-desktop.jpg",
+        collapsedOffsetX: -30,
       },
       {
         title: "600+ open-source projects power PeraCom Smart City.",
