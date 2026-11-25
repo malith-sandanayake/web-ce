@@ -4283,7 +4283,7 @@ footer[id],
   .site-footer__row--navigation {
     margin: 0;
     flex: 1;
-    max-width: 760px;
+    max-width: 920px;
     justify-content: flex-end;
   }
 }
@@ -4295,7 +4295,8 @@ footer[id],
 @media (min-width: 768px) {
   .site-footer__menu-col {
     padding-bottom: var(--spacer-30);
-    width: 33.33%;
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
