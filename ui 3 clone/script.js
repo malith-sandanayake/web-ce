@@ -1247,6 +1247,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Harvard-inspired "Our PeraCom experts" auto-switching horizontal spotlight strip
   const expertsTrack = document.getElementById("experts-track");
   const expertsViewport = document.getElementById("experts-viewport");
+  const expertsSection = document.getElementById("experts");
   const expertsPrevBtn = document.getElementById("experts-prev-btn");
   const expertsNextBtn = document.getElementById("experts-next-btn");
 
@@ -1263,6 +1264,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let expertIdx = 0;
     let expertTimer = null;
+    let expertsAreVisible = false;
+    let expertsAreHovered = false;
+    let expertsHaveFocus = false;
 
     function getStepPx() {
       const firstCard = expertsTrack.children[0];
@@ -1307,34 +1311,83 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function startExpertsAutoplay() {
-      if (prefersReducedMotion) return;
-      clearInterval(expertTimer);
+      if (
+        prefersReducedMotion
+        || !expertsAreVisible
+        || expertsAreHovered
+        || expertsHaveFocus
+        || document.hidden
+        || expertTimer !== null
+      ) return;
       expertTimer = setInterval(() => stepExperts(1), 3400);
     }
 
     function stopExpertsAutoplay() {
+      if (expertTimer === null) return;
       clearInterval(expertTimer);
+      expertTimer = null;
+    }
+
+    function syncExpertsAutoplay() {
+      if (
+        expertsAreVisible
+        && !expertsAreHovered
+        && !expertsHaveFocus
+        && !document.hidden
+      ) {
+        startExpertsAutoplay();
+      } else {
+        stopExpertsAutoplay();
+      }
     }
 
     expertsNextBtn?.addEventListener("click", () => {
       stopExpertsAutoplay();
       stepExperts(1);
-      startExpertsAutoplay();
+      syncExpertsAutoplay();
     });
     expertsPrevBtn?.addEventListener("click", () => {
       stopExpertsAutoplay();
       stepExperts(-1);
-      startExpertsAutoplay();
+      syncExpertsAutoplay();
     });
 
-    expertsViewport.addEventListener("mouseenter", stopExpertsAutoplay);
-    expertsViewport.addEventListener("mouseleave", startExpertsAutoplay);
-    expertsViewport.addEventListener("focusin", stopExpertsAutoplay);
+    expertsViewport.addEventListener("mouseenter", () => {
+      expertsAreHovered = true;
+      stopExpertsAutoplay();
+    });
+    expertsViewport.addEventListener("mouseleave", () => {
+      expertsAreHovered = false;
+      syncExpertsAutoplay();
+    });
+    expertsViewport.addEventListener("focusin", () => {
+      expertsHaveFocus = true;
+      stopExpertsAutoplay();
+    });
     expertsViewport.addEventListener("focusout", (e) => {
-      if (!expertsViewport.contains(e.relatedTarget)) startExpertsAutoplay();
+      expertsHaveFocus = expertsViewport.contains(e.relatedTarget);
+      syncExpertsAutoplay();
     });
 
     window.addEventListener("resize", () => applyExpertTransform(false));
-    startExpertsAutoplay();
+    document.addEventListener("visibilitychange", syncExpertsAutoplay);
+
+    const visibilityTarget = expertsSection || expertsViewport;
+    if ("IntersectionObserver" in window) {
+      const expertsVisibilityObserver = new IntersectionObserver((entries) => {
+        expertsAreVisible = entries.some((entry) => entry.isIntersecting);
+        syncExpertsAutoplay();
+      }, { threshold: 0.1 });
+      expertsVisibilityObserver.observe(visibilityTarget);
+    } else {
+      const updateExpertsVisibility = () => {
+        const bounds = visibilityTarget.getBoundingClientRect();
+        expertsAreVisible = bounds.top < window.innerHeight && bounds.bottom > 0;
+        syncExpertsAutoplay();
+      };
+      window.addEventListener("scroll", updateExpertsVisibility, { passive: true });
+      window.addEventListener("resize", updateExpertsVisibility);
+      updateExpertsVisibility();
+    }
   }
 });

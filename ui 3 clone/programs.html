@@ -4,105 +4,106 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Explore the Computer Engineering degree curriculum at the University of Peradeniya, including core courses, electives, and course descriptors." />
-  <title>Computer Engineering Programs | PeraCom — University of Peradeniya</title>
+  <title>Computer Engineering Programs | PeraCom, University of Peradeniya</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .programs-page { min-height: 100vh; background: #f7f8fa; color: var(--color-text); }
-    .programs-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid #e6e8ed; background: rgba(255,255,255,.94); backdrop-filter: blur(16px); }
+    .programs-page { min-height: 100dvh; background: var(--color-stone); color: var(--color-text); }
+    .programs-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--color-border); background: var(--color-white); }
     .programs-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
     .programs-brand { display: inline-flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; font-weight: 700; }
-    .programs-brand img { width: 42px; height: 42px; object-fit: contain; }
+    .programs-brand img { width: 40px; height: 40px; object-fit: contain; }
     .programs-brand span { display: grid; line-height: 1.2; }
-    .programs-brand small { margin-top: 3px; color: var(--color-text-muted); font-size: .75rem; font-weight: 400; }
-    .programs-header__nav { display: flex; align-items: center; gap: 22px; }
-    .programs-header__nav a { color: var(--color-text); font-size: .92rem; font-weight: 600; text-decoration: none; }
+    .programs-brand small { margin-top: 4px; color: var(--color-text-muted); font-size: .75rem; font-weight: 400; }
+    .programs-header__nav { display: flex; align-items: center; gap: 24px; }
+    .programs-header__nav a { color: var(--color-text); font-size: .92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
     .programs-header__nav a:hover, .programs-header__nav a:focus-visible { color: var(--color-crimson); }
-    .programs-hero { padding: clamp(44px, 8vw, 92px) 0 42px; background: radial-gradient(800px circle at 90% 0, rgba(140,21,21,.08), transparent 58%), linear-gradient(180deg,#fff 0%,#f7f8fa 100%); }
+    .programs-hero { padding: clamp(44px, 8vw, 92px) 0 44px; background: var(--color-white); border-bottom: 1px solid var(--color-border); }
     .programs-hero__content { max-width: 860px; }
-    .program-eyebrow { margin: 0 0 10px; color: var(--color-crimson); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .program-eyebrow { margin: 0 0 8px; color: var(--color-crimson); font-size: .85rem; font-weight: 600; }
+    .programs-hero h1, .program-section__header h2 { text-wrap: balance; }
     .programs-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(2.4rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em; }
-    .programs-hero__description { max-width: 690px; margin: 20px 0 0; color: var(--color-text-muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.6; }
+    .programs-hero__description { max-width: 65ch; margin: 20px 0 0; color: var(--color-text-muted); font-size: clamp(1rem, 1.8vw, 1.2rem); line-height: 1.6; }
     .programs-stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .programs-stat { padding: 9px 14px; border: 1px solid #e3e5e9; border-radius: 999px; background: #fff; font-size: .84rem; font-weight: 600; }
+    .programs-stat { padding: 8px 16px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-stone); font-size: .84rem; font-weight: 600; font-variant-numeric: tabular-nums; }
     .programs-layout { display: grid; grid-template-columns: minmax(240px, 270px) minmax(0, 1fr); align-items: stretch; }
-    .programs-sidebar { border-right: 1px solid #e6e8ed; background: #fff; }
-    .programs-jump-nav { position: sticky; top: 92px; z-index: 10; max-height: calc(100vh - 92px); overflow-y: auto; padding: 24px 20px; }
+    .programs-sidebar { border-right: 1px solid var(--color-border); background: var(--color-white); }
+    .programs-jump-nav { position: sticky; top: 92px; z-index: 10; max-height: calc(100dvh - 92px); overflow-y: auto; padding: 24px 20px; }
     .programs-main { min-width: 0; }
-    .programs-jump-nav__title { margin: 0 0 12px; color: #717782; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .programs-jump-nav__title { margin: 0 0 12px; color: var(--color-text-muted); font-size: .8rem; font-weight: 600; }
     .programs-jump-nav__groups { display: grid; gap: 12px; }
-    .programs-jump-nav__group + .programs-jump-nav__group { padding-top: 12px; border-top: 1px solid #eceef1; }
-    .programs-jump-nav__group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #30343b; cursor: pointer; font-size: .78rem; font-weight: 700; list-style: none; }
+    .programs-jump-nav__group + .programs-jump-nav__group { padding-top: 12px; border-top: 1px solid var(--color-border); }
+    .programs-jump-nav__group > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--color-text); cursor: pointer; font-size: .82rem; font-weight: 700; list-style: none; }
     .programs-jump-nav__group > summary::-webkit-details-marker { display: none; }
-    .programs-jump-nav__group > summary::after { content: "+"; color: #717782; font-size: 1rem; }
+    .programs-jump-nav__group > summary::after { content: "+"; color: var(--color-text-muted); font-size: 1rem; }
     .programs-jump-nav__group[open] > summary::after { content: "-"; }
     .programs-jump-nav__inner { display: grid; gap: 4px; padding-top: 8px; }
-    .programs-jump-nav a { display: block; padding: 8px 10px; border-radius: 8px; color: #555b65; font-size: .84rem; font-weight: 600; text-decoration: none; }
-    .programs-jump-nav a:hover, .programs-jump-nav a:focus-visible { background: #f2e9e9; color: var(--color-crimson); }
+    .programs-jump-nav a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--color-text-muted); font-size: .84rem; font-weight: 600; text-decoration: none; }
+    .programs-jump-nav a:hover, .programs-jump-nav a:focus-visible { background: var(--color-stone); color: var(--color-crimson); }
     .programs-content { min-width: 0; padding: 20px 0 76px; }
     .program-year { padding: 40px 0 28px; scroll-margin-top: 150px; }
-    .program-year[id^="year-"] { position: relative; margin-left: 10px; padding: 48px 0 46px 28px; border-left: 2px solid #e7e9ed; }
-    .program-year[id^="year-"]::before { position: absolute; top: 61px; left: -9px; width: 16px; height: 16px; border: 4px solid #f7f8fa; border-radius: 50%; background: var(--color-crimson); box-shadow: 0 0 0 1px #d8b8b8; content: ""; }
+    .program-year[id^="year-"] { position: relative; margin-left: 12px; padding: 48px 0 48px 28px; border-left: 2px solid var(--color-border); }
+    .program-year[id^="year-"]::before { position: absolute; top: 61px; left: -9px; width: 16px; height: 16px; border: 4px solid var(--color-stone); border-radius: 50%; background: var(--color-crimson); content: ""; }
     .program-section__header { margin-bottom: 24px; }
     .program-section__header h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.45rem); line-height: 1.15; }
-    .program-section__header > p:not(.program-eyebrow) { max-width: 720px; margin: 8px 0 0; color: var(--color-text-muted); }
-    .program-section__header .program-eyebrow { display: inline-flex; width: fit-content; margin-bottom: 8px; padding: 5px 10px; border: 1px solid #ead4d4; border-radius: 999px; background: #fff; font-size: .7rem; letter-spacing: .1em; }
-    .program-term-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 18px; }
-    .program-term { overflow: hidden; border: 1px solid #e1e4e9; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px rgba(20,25,35,.045); }
-    .program-term__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 1px solid #e9ebef; background: linear-gradient(120deg, #fff 0%, #faf7f7 100%); }
+    .program-section__header > p:not(.program-eyebrow) { max-width: 65ch; margin: 8px 0 0; color: var(--color-text-muted); }
+    .program-section__header .program-eyebrow { display: inline-flex; width: fit-content; margin-bottom: 8px; padding: 4px 12px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-white); font-size: .78rem; }
+    .program-term-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; gap: 20px; }
+    .program-term { overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-white); }
+    .program-term__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-stone); }
     .program-term__header h3 { margin: 0; font-size: 1rem; font-weight: 700; }
-    .program-term__header span { padding: 5px 9px; border-radius: 999px; background: #f5eeee; color: #6d2525; font-size: .74rem; font-weight: 700; white-space: nowrap; }
+    .program-term__header span { padding: 4px 12px; border-radius: 6px; background: var(--color-white); color: var(--color-crimson-dark); font-size: .76rem; font-weight: 700; white-space: nowrap; }
     .program-course-list { display: grid; }
-    .program-course { padding: 16px 18px; border-bottom: 1px solid #eef0f2; transition: background-color .16s ease; }
-    .program-course:hover { background: #fcfbfb; }
+    .program-course { padding: 16px 20px; border-bottom: 1px solid var(--color-border); transition: background-color .16s ease; }
+    .program-course:hover { background: var(--color-stone); }
     .program-course:last-child, .program-slot:last-child { border-bottom: 0; }
-    .program-course__topline { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .program-course__code { padding: 4px 7px; border-radius: 6px; background: #fbefef; color: #791d1d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; font-weight: 700; }
-    .program-course__tag { padding: 3px 8px; border: 1px solid #e7e8eb; border-radius: 999px; background: #f7f8fa; color: #555b65; font-size: .69rem; font-weight: 600; }
-    .program-course__credits { margin-left: auto; padding: 4px 8px; border-radius: 999px; background: #f4f5f7; color: #454a52; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+    .program-course__topline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .program-course__code { padding: 4px 8px; border-radius: 6px; background: var(--color-stone); color: var(--color-crimson-dark); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .76rem; font-weight: 700; }
+    .program-course__tag { padding: 4px 8px; border: 1px solid var(--color-border); border-radius: 6px; background: var(--color-stone); color: var(--color-text-muted); font-size: .72rem; font-weight: 600; }
+    .program-course__credits { margin-left: auto; padding: 4px 8px; border-radius: 6px; background: var(--color-stone); color: var(--color-text); font-size: .76rem; font-weight: 700; white-space: nowrap; }
     .program-course__name { margin: 8px 0 0; font-size: .98rem; font-weight: 700; line-height: 1.4; }
     .program-course__details { margin-top: 8px; }
-    .program-course__details > summary { display: inline-flex; align-items: center; gap: 7px; width: fit-content; color: #626975; cursor: pointer; font-size: .8rem; font-weight: 600; list-style: none; }
+    .program-course__details > summary { display: inline-flex; align-items: center; gap: 8px; width: fit-content; color: var(--color-text-muted); cursor: pointer; font-size: .8rem; font-weight: 600; list-style: none; }
     .program-course__details > summary::-webkit-details-marker { display: none; }
-    .program-course__details > summary::before { display: inline-grid; width: 17px; height: 17px; place-items: center; border: 1px solid #dfe1e5; border-radius: 50%; background: #fff; color: #5d626b; content: "+"; font-size: .78rem; }
+    .program-course__details > summary::before { display: inline-grid; width: 16px; height: 16px; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-white); color: var(--color-text-muted); content: "+"; font-size: .78rem; }
     .program-course__details[open] > summary::before { content: "-"; }
     .program-course__details > summary:hover, .program-course__details > summary:focus-visible { color: var(--color-crimson); }
     .program-course__details > summary:focus-visible { outline: 2px solid var(--color-crimson); outline-offset: 3px; }
-    .program-course__detail-list { display: grid; gap: 16px; margin-top: 12px; padding: 16px; border: 1px solid #e9ebef; border-radius: 12px; background: #fafbfc; }
-    .program-course__detail { color: #41464f; font-size: .88rem; line-height: 1.55; }
-    .program-course__detail h5 { margin: 0 0 5px; color: #20242a; font-size: .88rem; }
+    .program-course__detail-list { display: grid; gap: 16px; margin-top: 12px; padding: 16px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-stone); }
+    .program-course__detail { color: var(--color-text); font-size: .88rem; line-height: 1.55; }
+    .program-course__detail h5 { margin: 0 0 4px; color: var(--color-text); font-size: .88rem; }
     .program-course__detail div { white-space: pre-line; overflow-wrap: anywhere; }
-    .program-course__hours { margin: 0; color: #717782; font-size: .78rem; }
-    .program-slot { padding: 16px 18px; border-bottom: 1px solid #eef0f2; background: #fbfafc; }
-    .program-slot h4 { margin: 5px 0 0; font-size: .94rem; }
-    .program-slot p { margin: 3px 0 0; color: var(--color-text-muted); font-size: .8rem; }
+    .program-course__hours { margin: 0; color: var(--color-text-muted); font-size: .78rem; }
+    .program-slot { padding: 16px 20px; border-bottom: 1px solid var(--color-border); background: var(--color-stone); }
+    .program-slot h4 { margin: 4px 0 0; font-size: .94rem; }
+    .program-slot p { margin: 4px 0 0; color: var(--color-text-muted); font-size: .8rem; }
     .program-course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); gap: 12px; }
-    .program-course-grid .program-course { border: 1px solid #e4e6eb; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgba(20,25,35,.035); }
-    .program-course-grid .program-course:hover { border-color: #d7bcbc; box-shadow: 0 12px 26px rgba(20,25,35,.07); }
-    .program-footer { padding: 24px 0; border-top: 1px solid #e1e3e7; background: #fff; color: var(--color-text-muted); font-size: .86rem; }
+    .program-course-grid .program-course { border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-white); }
+    .program-course-grid .program-course:hover { border-color: var(--color-crimson); }
+    .program-footer { padding: 24px 0; border-top: 1px solid var(--color-border); background: var(--color-white); color: var(--color-text-muted); font-size: .86rem; }
     .program-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
     .program-footer a { color: var(--color-crimson); font-weight: 600; }
     @media (max-width: 760px) {
       .programs-layout { grid-template-columns: minmax(0, 1fr); }
-      .programs-sidebar { position: sticky; top: 72px; z-index: 10; border-right: 0; border-bottom: 1px solid #e6e8ed; background: rgba(255,255,255,.96); }
+      .programs-sidebar { position: sticky; top: 72px; z-index: 10; border-right: 0; border-bottom: 1px solid var(--color-border); background: var(--color-white); }
       .programs-jump-nav { position: static; max-height: none; overflow-x: auto; overflow-y: hidden; padding: 0 16px; }
       .programs-jump-nav__title { display: none; }
-      .programs-jump-nav__groups { display: flex; width: max-content; min-width: 100%; gap: 16px; padding-block: 10px; }
+      .programs-jump-nav__groups { display: flex; width: max-content; min-width: 100%; gap: 16px; padding-block: 12px; }
       .programs-jump-nav__group { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
       .programs-jump-nav__group + .programs-jump-nav__group { padding-top: 0; border-top: 0; }
       .programs-jump-nav__group > summary { white-space: nowrap; }
       .programs-jump-nav__inner { display: flex; gap: 8px; padding-top: 0; }
       .programs-jump-nav a { flex: 0 0 auto; padding: 8px 12px; }
       .programs-content { padding-top: 12px; }
-      .program-year[id^="year-"] { margin-left: 7px; padding-left: 20px; }
-      .program-year[id^="year-"]::before { top: 59px; left: -8px; width: 14px; height: 14px; }
-      .program-term-grid { gap: 14px; }
+      .program-year[id^="year-"] { margin-left: 8px; padding-left: 20px; }
+      .program-year[id^="year-"]::before { top: 59px; left: -8px; width: 16px; height: 16px; }
+      .program-term-grid { gap: 16px; }
     }
     @media (max-width: 640px) {
       .programs-header__inner { min-height: 62px; }
-      .programs-brand img { width: 34px; height: 34px; }
+      .programs-brand img { width: 32px; height: 32px; }
       .programs-brand { gap: 8px; font-size: .9rem; }
       .programs-brand small { font-size: .68rem; }
       .programs-header__nav { gap: 12px; }
@@ -111,8 +112,8 @@
       .programs-jump-nav { top: auto; }
       .program-term-grid { grid-template-columns: minmax(0,1fr); }
       .program-course-grid { grid-template-columns: minmax(0,1fr); }
-      .program-term__header { padding-inline: 14px; }
-      .program-course, .program-slot { padding-inline: 14px; }
+      .program-term__header { padding-inline: 16px; }
+      .program-course, .program-slot { padding-inline: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -146,9 +147,9 @@
     </aside>
     <main class="programs-main">
       <section class="programs-hero" id="curriculum"><div class="container programs-hero__content">
-        <p class="program-eyebrow">B.Sc.Eng. · Computer Engineering</p>
+        
         <h1>Computer Engineering Curriculum</h1>
-        <p class="programs-hero__description">Explore the four-year degree curriculum, browse courses by academic year and semester, and review technical and complementary studies electives.</p>
+        <p class="programs-hero__description">Explore the four-year degree curriculum, core courses, and technical electives.</p>
         <div class="programs-stats"><span class="programs-stat">87 courses</span><span class="programs-stat">4 academic years</span><span class="programs-stat">5 elective requirements</span></div>
       </div></section>
       <div class="programs-content"><div class="container">
@@ -354,7 +355,7 @@ Usage of information; citation and acknowledgement; plagiarism; impersonation.
 Professional Ethics:
 Engineers in an organization; introduction to IESL Code of Ethics.
 Ethics and Sustainability:
-Ethical considerations in decision making for sustainable development projects –
+Ethical considerations in decision making for sustainable development projects to
 application of IESL Code of Ethics.
 Global environmental and social issues:
 Global environmental issues with particular emphasis on global warming and resource
@@ -444,7 +445,7 @@ Edition, 2015
 1990
 ● Jeffrey D. Ullman, Alfred V. Aho, Foundations of Computer Science C Edition, 1994
 ● David Patterson, John L. Hennessy, Computer Organization and Design: The
-Hardware/Software Interface</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 30% · Practical: 30%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO1030</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
+Hardware/Software Interface</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60%, Theory: 30%, Practical: 30%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO1030</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Data Structures and Algorithms I</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To introduce the notion of efficiently solving computational problems without resorting to
 naïve or brute-force techniques.
 ● To introduce fundamental algorithmic concepts such as divide and conquer, greedy
@@ -466,7 +467,7 @@ Introduction to abstract data types (ADT) as opposed to data structures, the lis
 linked vs array based implementations, efficiency of list search and maintenance
 operations, stack and queue data structures and their applications, implementation using
 different programming languages.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (50%)</h5><div>Practicals &amp; quizzes 50%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Introduction to Algorithms by Cormen, Leiserson, Rivest, Stein
-● Algorithm Design Manual by S S Skiena</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50% · Theory: 30% · Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EE1810</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
+● Algorithm Design Manual by S S Skiena</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50%, Theory: 30%, Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EE1810</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
       <h4 class="program-course__name">Electronics</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">150 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To introduce the operational characteristics, circuit design considerations and
 applications of fundamental devices in analog electronics.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>At the completion of the course students should be able to;
 ILO1: analyze diode circuits in relevant applications,
@@ -495,7 +496,7 @@ NMOS logic design; Inverters, NOR, NAND, SOP, POS, complex gates; PMOS
 logic, CMOS logic: Inverter, NOR, NAND, SOP, POS, complex gates, Dynamic
 logic; Cascade buffers
 Interfacing logic families:
-Interface criteria, interfacing TTL - CMOS, TTL - ECL, CMOS – ECL.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Classroom lectures, tutorial discussions, assignments, and practical classes
+Interface criteria, interfacing TTL - CMOS, TTL - ECL, CMOS to ECL.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Classroom lectures, tutorial discussions, assignments, and practical classes
 Continuous
 Final Assessment
 Assessment
@@ -682,7 +683,7 @@ flow tables, race-free state assignment.
 Programmable logic:
 History of programmable logic, programmable logic architectures and their basic
 elements.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (40%)</h5><div>Practicals Assignments 40%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Morris Mano, Digital Design, 3rd Edition
-● William James Dally and R. Curtis Harting, Digital Design - A Systems Approach</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 40% · Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO2020</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
+● William James Dally and R. Curtis Harting, Digital Design - A Systems Approach</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60%, Theory: 40%, Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO2020</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
       <h4 class="program-course__name">Computer Networking</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">150 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● The goal of this course is to provide a fundamental view behind the general purpose
 computer networks: the principles upon which the Internet and most other computer
 networks are built; how those principles translate into deployed protocols; and hands-on
@@ -779,7 +780,7 @@ and operations, associative-array applications (in programming languages, memoiz
 JSON, No-SQL databases), using hashing to efficiently solve computational problems.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (50%)</h5><div>Practicals &amp; quizzes 50%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Introduction to Algorithms by Cormen, Leiserson, Rivest and Stein
 ● Data structures and algorithms by Aho, Hopcroft and Ullman
 ● Algorithms by Sedgewick and Wayne
-● Algorithm Design Manual by S S Skiena</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50% · Theory: 30% · Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO2040</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
+● Algorithm Design Manual by S S Skiena</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50%, Theory: 30%, Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO2040</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Software Design and Development</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To familiarize students with the fundamental principles of software engineering, and
 impart tools, techniques and best practices for designing software systems.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
 ILO1: describe modern software process models, and their key components;
@@ -1030,7 +1031,7 @@ storage, shift registers and counters.
 Timing diagrams</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Lectures, Tutorials, Practical Work, and Assignments</div></section><section class="program-course__detail"><h5>Continuous assessment (40%)</h5><div>Assignments/Tutorials/Quizzes 25 %,
 Practical Work 15 %</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Robert F. Coughlin, Frederick F. Driscoll, (2001) “Operational Amplifiers and Linear
 Integrated Circuits”, 6th Edition, Prentice Hall
-● Maurizio Di Paolo Emilio, (2013) “Data Acquisition Systems – From Fundamentals to
+● Maurizio Di Paolo Emilio, (2013) “Data Acquisition Systems to From Fundamentals to
 Applied Design”, Springer</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 60%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EM2010</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Calculus II</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To introduce, calculus of functions of several variables, vector valued functions and the
 use of integral theorems in any orthogonal curvilinear coordinates to solve engineering
@@ -1069,7 +1070,7 @@ Mid Semester Examination 30%</div></section><section class="program-course__deta
 John Wiley &amp; SonsInc.
 ● E. B. Saff and A. D. Sinder, Fundamentals of Complex Analysis with Applications to
 Engineering, Science, and Mathematics, 3rd edition,(2014), Pearson Education Ltd.</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 60%</div></section></div></details></article><article class="program-slot">
-      <div class="program-course__topline"><span class="program-course__code">CO5XXX</span><span class="program-course__tag">Elective requirement</span></div>
+      <div class="program-course__topline"><span class="program-course__code">CO5xxx</span><span class="program-course__tag">Elective requirement</span></div>
       <h4>Technical Electives*</h4>
       <p>3 credits required</p>
     </article></div>
@@ -1127,7 +1128,7 @@ SCADA, OPC UA, PLCs, industrial ethernet, MODBUS, PROFIBUS, PROFINET, ASi,
 implementation details of selected industry standard protocols</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (50%)</h5><div>Practicals &amp; quizzes 50%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Microcontrollers and Microcomputers- Principles of Software and Hardware Engineering
 by Fredrick M. Cady
 ● Logic and Computer Design Fundamentals by M.M. Mano and C.R. Kime
-● Industrial Communication Systems by Bogdan M. Wilamowski and J. David Irwin</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50% · Theory: 30% · Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO3040</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
+● Industrial Communication Systems by Bogdan M. Wilamowski and J. David Irwin</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50%, Theory: 30%, Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO3040</span><span class="program-course__tag">Core</span><span class="program-course__credits">3 credits</span></div>
       <h4 class="program-course__name">Cloud Computing Systems</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">150 notional hours</p><section class="program-course__detail"><h5>Prerequisites</h5><div>CO2040, CO2060, CO2080</div></section><section class="program-course__detail"><h5>Course aims</h5><div>● To provide a broad understanding on design and development of distributed networked
 software applications.
 .</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
@@ -1170,11 +1171,11 @@ Operability and observability
 Defining service level objectives, application logging, metrics and alerting, container
 orchestration: declarative deployment, rollback and self-healing, incident postmortem and root
 cause analysis.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (60%)</h5><div>Practical assignments 30%
-Quizzes (programming, written, oral) 30%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Designing Data-Intensive Applications -- Martin Kleppman. ISBN: 9781449373320
+Quizzes (programming, written, oral) 30%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Designing Data-Intensive Applications, Martin Kleppman. ISBN: 9781449373320
 (1449373321)
-● Distributed systems for fun and profit -- Mikito Takada.
+● Distributed systems for fun and profit, Mikito Takada.
 ● Course notes from Columbia University Course COMS 4113
-● Building Secure and Reliable Systems -- Heather Adkins, Betsy Beyer, Paul Blankinship,
+● Building Secure and Reliable Systems, Heather Adkins, Betsy Beyer, Paul Blankinship,
 Ana Oprea, Piotr Lewandowski, Adam Stubblefield.</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 40% · Theory: 40%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF1020</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">English for Communication II</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>To develop the learners’ English Language skills to communicate and interact
 effectively, mainly through a student-centered approach.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to
@@ -1198,10 +1199,10 @@ Writing compositions, Group presentations based on interpreting information</div
 mid-semester%, %
 other% (specify)
 group presentations, ………..20 %
-individual presentations, …...20%
-mock interviews, …………...20%
+individual presentations, ……20%
+mock interviews, ……………20%
 -</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● None</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 40% · Theory: 40 %</div></section></div></details></article><article class="program-slot">
-      <div class="program-course__topline"><span class="program-course__code">CO5XXX</span><span class="program-course__tag">Elective requirement</span></div>
+      <div class="program-course__topline"><span class="program-course__code">CO5xxx</span><span class="program-course__tag">Elective requirement</span></div>
       <h4>Technical Electives*</h4>
       <p>6 credits required</p>
     </article></div>
@@ -1376,7 +1377,7 @@ deterministic signals, transformation of the independent variable (time shift, t
 time reversal).
 Time Domain Processing of Signals
 Introduction, convolution integral and convolution sum, autocorrelation and cross-correlation,
-implementing correlation using convolution, Fourier series – periodic signals, trigonometric
+implementing correlation using convolution, Fourier series to periodic signals, trigonometric
 Fourier series, exponential Fourier series, Fourier series of odd and even functions, half-range
 Fourier series, complex notation, amplitude and phase spectra, properties of Fourier series,
 Parseval’s theorem, power spectral density.
@@ -1471,7 +1472,7 @@ Scientific method
 Research project planning, scientific experiments, statistical methods, scientific writing, peer
 evaluation.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (70%)</h5><div>Literature review (examiners and peer
 evaluation) 70%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● How to Write a Better Thesis by David Evans, Paul Gruba, Justin Zobel</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 30% · Other: Preliminary project proposal 30%</div></section></div></details></article><article class="program-slot">
-      <div class="program-course__topline"><span class="program-course__code">CO5XXX</span><span class="program-course__tag">Elective requirement</span></div>
+      <div class="program-course__topline"><span class="program-course__code">CO5xxx</span><span class="program-course__tag">Elective requirement</span></div>
       <h4>Technical Electives*</h4>
       <p>4 credits required</p>
     </article></div>
@@ -1535,7 +1536,7 @@ Operating Systems Security
 Importance of operating system security, secure environment, access control, malware and
 defenses.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (40%)</h5><div>Practical assignments &amp; quizzes 40%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● “Real Time Systems” by Jane W. S. Liu
 ● “Modern Operating Systems” by Andrew S. Tanenbaum</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 60%</div></section></div></details></article><article class="program-slot">
-      <div class="program-course__topline"><span class="program-course__code">CO5XXX</span><span class="program-course__tag">Elective requirement</span></div>
+      <div class="program-course__topline"><span class="program-course__code">CO5xxx</span><span class="program-course__tag">Elective requirement</span></div>
       <h4>Technical Electives*</h4>
       <p>10 credits required</p>
     </article></div>
@@ -1543,14 +1544,14 @@ defenses.</div></section><section class="program-course__detail"><h5>Teaching an
     </section>
     <section class="program-year" id="short-semesters" aria-label="Short semesters and industrial training">
       <section class="program-year" id="short-semester-1" aria-labelledby="short-semester-1-title">
-      <header class="program-section__header"><p class="program-eyebrow">Additional study</p><h2 id="short-semester-1-title">Short Semester 1 · 8 weeks</h2><p>General elective requirement.</p></header>
+      <header class="program-section__header"><h2 id="short-semester-1-title">Short Semester 1 · 8 weeks</h2><p>General elective requirement.</p></header>
       <div class="program-term-grid"><article class="program-term"><header class="program-term__header"><h3>Short Semester 1 · 8 weeks</h3><span>1 item</span></header><div class="program-course-list"><article class="program-slot">
-      <div class="program-course__topline"><span class="program-course__code">EFXXX/MAXXX</span><span class="program-course__tag">Elective requirement</span></div>
+      <div class="program-course__topline"><span class="program-course__code">EFxxx/MAxxx</span><span class="program-course__tag">Elective requirement</span></div>
       <h4>General Electives</h4>
       <p>9 credits required</p>
     </article></div></article></div>
     </section><section class="program-year" id="short-semester-2" aria-labelledby="short-semester-2-title">
-      <header class="program-section__header"><p class="program-eyebrow">Additional study</p><h2 id="short-semester-2-title">Short Semester 2 · 8 weeks</h2><p>Professional practice, project management, and research courses.</p></header>
+      <header class="program-section__header"><h2 id="short-semester-2-title">Short Semester 2 · 8 weeks</h2><p>Professional practice, project management, and research courses.</p></header>
       <div class="program-term-grid"><article class="program-term"><header class="program-term__header"><h3>Short Semester 2 · 8 weeks</h3><span>4 items</span></header><div class="program-course-list"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO4010</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Professional Practices for Computer Engineers</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● .To prepare the students for a career in computer engineering by providing exposure to
 professional practices and modern expectations in the domain.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
@@ -1568,7 +1569,7 @@ Importance of building a portfolio, developing and maintaining a portfolio.
 Group Dynamics and Psychology
 Dynamics of working in teams/groups, individual cognition, dealing with problem
 complexity, interacting with stakeholders, dealing with uncertainty and ambiguity, conflict
-resolution, dealing with multicultural environments.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (70%)</h5><div>Practicals &amp; quizzes 70%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● None</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 30% · Theory: 30% · Other: End of course evaluation (oral/written/portfolio)%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO4020</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
+resolution, dealing with multicultural environments.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes, project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (70%)</h5><div>Practicals &amp; quizzes 70%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● None</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 30%, Theory: 30%, Other: End of course evaluation (oral/written/portfolio)%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO4020</span><span class="program-course__tag">Core</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Software Project Management</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To familiarize students with techniques and tools available to plan, predict, execute,
 monitor and finalize software projects.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
 ILO1: describe software project management best practices;
@@ -1645,7 +1646,7 @@ Progress evaluations:
 (oral/written/online-documentation) 30%
 Evaluation by the supervisor 25%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● How to Write a Better Thesis by David Evans, Paul Gruba, Justin Zobel</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 30% · Other: Final project evaluation (oral/written) 30%</div></section></div></details></article></div></article></div>
     </section><section class="program-year" id="industrial-training" aria-labelledby="industrial-training-title">
-      <header class="program-section__header"><p class="program-eyebrow">Additional study</p><h2 id="industrial-training-title">Industrial Training</h2><p>Workplace learning in a professional engineering environment.</p></header>
+      <header class="program-section__header"><h2 id="industrial-training-title">Industrial Training</h2><p>Workplace learning in a professional engineering environment.</p></header>
       <div class="program-term-grid"><article class="program-term"><header class="program-term__header"><h3>Industrial Training</h3><span>1 item</span></header><div class="program-course-list"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF4010</span><span class="program-course__tag">Core</span><span class="program-course__credits">6 credits</span></div>
       <h4 class="program-course__name">Industrial Training</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">960 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>To provide an industrial exposure for the students to acquire knowledge,
 develop professional skills, and demonstrate the requisite work ethics and attitudes for
@@ -1680,7 +1681,7 @@ ethics&amp;catid=14&amp;lang=en&amp;Itemid=138 [ Accessed: 10 June 2019].</div><
     </section>
     <section class="program-year" id="technical-electives" aria-labelledby="technical-electives-title">
       <header class="program-section__header"><p class="program-eyebrow">Elective pool · 27 courses</p><h2 id="technical-electives-title">Technical electives</h2><p>Choose from the technical elective pool according to the semester requirements shown in the curriculum.</p></header>
-      <div class="program-course-grid"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO5010</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 4/5/6/7</span><span class="program-course__credits">3 credits</span></div>
+      <h3 class="sr-only">Courses</h3><div class="program-course-grid"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">CO5010</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 4/5/6/7</span><span class="program-course__credits">3 credits</span></div>
       <h4 class="program-course__name">Advanced Embedded Systems</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">150 notional hours</p><section class="program-course__detail"><h5>Prerequisites</h5><div>CO2070</div></section><section class="program-course__detail"><h5>Course aims</h5><div>● The aim of the module is to expose students to techniques and methodology in embedded
 system design with hands-on experience in design, simulation and implementation of
 real-world non-trivial embedded systems using Electronic Design Automation (EDA)
@@ -1705,14 +1706,14 @@ Models vs. languages, text vs. graphics, Finite-state machine models and finite-
 (HCFSM) and the Statecharts language, Program-state machine model (PSM), Concurrent
 processes and communication and synchronization among processes, Dataflow model.
 Design Technologies of Embedded Systems
-Design automation and synthesis – logic, RTL and behavioral, Reusability and Intellectual
+Design automation and synthesis to logic, RTL and behavioral, Reusability and Intellectual
 Property (IP) cores, Design process models.
 Hardware/Software Co-design of Embedded Systems
 System synthesis and hardware/software co-design, hardware/software co-simulation for
 verification.
 Operating Systems for Embedded Systems
 Types of OS/software construction methods and their merits/demerits, Requirements placed
-on embedded OS, real-time embedded OS – requirements and scheduling.
+on embedded OS, real-time embedded OS to requirements and scheduling.
 Design Example
 User’s perspective, Designer’s perspective, Informal and formal specifications, Design and
 implementation.
@@ -1976,7 +1977,7 @@ wavelength division multiplexing (WDM) networking evolution, WDM optical network
 constructions, WDM optical transmission and enabling technologies, designing WDM
 networks.
 IP traffic over WDM optical networks
-Client layers of the optical layer, architectural choices for next-generation transport networks,
+Client layers of the optical layer, architectural choices for modern transport networks,
 technologies for IP-over-WDM and wavelength routed networks, overlay and integrated
 models for IP/WDM networks.
 Synchronous optical networks (SONET) / Synchronous digital hierarchy (SDH)
@@ -2093,7 +2094,7 @@ Ethical Hacking
 Penetration Testing
 Blockchain</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Flipped classrooms, small group discussion classes,
 project-based learning.</div></section><section class="program-course__detail"><h5>Continuous assessment (70%)</h5><div>Assignments &amp; quizzes 30%
-Practicals/Labs/Project 40%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Stallings, William, and Lawrie Brown. &quot;Computer security: principles and practice, global
+Practicals/Labs/Project 40%</div></section><section class="program-course__detail"><h5>Recommended reading</h5><div>● Stallings, William, and Lawrie Brown. “Computer security: principles and practice, global
 edition.&quot; 2017.
 ● Wm. Arthur Conklin, Greg White, Chuck Cothren, Roger Davis, and Dwayne Williams,
 “Principles of Computer Security: CompTIA Security+ and Beyond, Fifth Edition”,
@@ -2413,12 +2414,12 @@ Peterson’s algorithm.
 Owicki-Gries, ESC/Java
 Parallel While Programs, Interference Freedom, Completeness and Compositionality.
 CCS, bisimulation equivalence
-Calculus of Communicating Systems - Introduction, CCS – Combinators, Flow Graphs,
+Calculus of Communicating Systems - Introduction, CCS to Combinators, Flow Graphs,
 Composition, Restriction, Relabelling.
 Temporal logic
-Runs/Executions/Paths, LTL – Linear Time Temporal Logic, Satisfaction by transition system,
+Runs/Executions/Paths, LTL to Linear Time Temporal Logic, Satisfaction by transition system,
 Reachability Problem, Verification Using Automata, Branching Time Logic, Computation
-Tree Logic – CTL, Automata Over Finite/Infinite Words, Nondeterminism, Deterministic
+Tree Logic to CTL, Automata Over Finite/Infinite Words, Nondeterminism, Deterministic
 Buchi Automata, Generalized Buchi Automata.
 Temporal logic continued
 The automata framework. The Cost of Verification, Verification Using Automata.
@@ -2438,12 +2439,12 @@ Peterson’s algorithm.
 Owicki-Gries, ESC/Java
 Parallel While Programs, Interference Freedom, Completeness and Compositionality.
 CCS, bisimulation equivalence
-Calculus of Communicating Systems - Introduction, CCS – Combinators, Flow Graphs,
+Calculus of Communicating Systems - Introduction, CCS to Combinators, Flow Graphs,
 Composition, Restriction, Relabelling.
 Temporal logic
-Runs/Executions/Paths, LTL – Linear Time Temporal Logic, Satisfaction by transition system,
+Runs/Executions/Paths, LTL to Linear Time Temporal Logic, Satisfaction by transition system,
 Reachability Problem, Verification Using Automata, Branching Time Logic, Computation
-Tree Logic – CTL, Automata Over Finite/Infinite Words, Nondeterminism, Deterministic
+Tree Logic to CTL, Automata Over Finite/Infinite Words, Nondeterminism, Deterministic
 Buchi Automata, Generalized Buchi Automata.
 Temporal logic continued
 The automata framework. The Cost of Verification, Verification Using Automata.
@@ -2521,7 +2522,7 @@ Anupama C. Raman
 ● Internet of Things: A Hands-on Approach, A. Bahga and V. Madisetti</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 40% · Theory: 40%</div></section></div></details></article></div>
     </section><section class="program-year" id="complementary-studies" aria-labelledby="complementary-studies-title">
       <header class="program-section__header"><p class="program-eyebrow">Elective pool · 20 courses</p><h2 id="complementary-studies-title">Complementary studies</h2><p>Explore electives in communication, economics, arts, society, and related fields.</p></header>
-      <div class="program-course-grid"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3010</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 6/8/Short</span><span class="program-course__credits">2 credits</span></div>
+      <h3 class="sr-only">Courses</h3><div class="program-course-grid"><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3010</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 6/8/Short</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">The Engineer in Society</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To introduce roles and responsibilities of the engineer, the safety and sustainability in
 engineering practices, the impact of engineering on the environment and the society, and the
 professional code of conduct in engineering.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
@@ -2576,7 +2577,7 @@ ILO 3: apply the fundamentals of computer graphics.</div></section><section clas
 ● Aesthetic, social and anthropological aspects of painting &amp; sculpture
 ● Computer graphics
 ● Painting and sculpture assignments</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>Classroom lectures, practicals and assignments</div></section><section class="program-course__detail"><h5>Continuous assessment (40%)</h5><div>Practical assignments and quizzes
-40%</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60% · Theory: 40% · Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3050</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 5/7</span><span class="program-course__credits">1 credit</span></div>
+40%</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 60%, Theory: 40%, Practical: 20%</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3050</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 5/7</span><span class="program-course__credits">1 credit</span></div>
       <h4 class="program-course__name">Written English for Communication</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">50 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● The objective of this course is to develop the learners’ written English skills enabling
 them to correspond effectively in formal English and technical writing skills.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to:
 ILO1: describe the structure of scientific publications;
@@ -2611,25 +2612,25 @@ ILO 1: demonstrate creativity, personality, and confidence in speaking;
 ILO2: demonstrate the necessary skills to deliver a presentation;
 ILO3: demonstrate formal oral communication;
 ILO4: demonstrate speaking skills to speak effectively before an audience;
-ILO5: demonstrate interview skills to face an interview successfully</div></section><section class="program-course__detail"><h5>Course content</h5><div>Ice breaker –
+ILO5: demonstrate interview skills to face an interview successfully</div></section><section class="program-course__detail"><h5>Course content</h5><div>Ice breaker to
 Initiating the process of speech through introducing themselves through a unique approach
 which encourages the students to talk about their life and experience. Builds self-confidence,
 confidence in speaking in the target language, creativity, self-exploration, and personality.
-Technical Presentation –
+Technical Presentation to
 Enhance technical presentation skills, creativity, communication skills, and confidence in
 speaking. Slide preparation, use of visual aids, organization, time management, and body
 language are also emphasized.
-Speech Evaluation –
+Speech Evaluation to
 Being able to evaluate a speech done by another speaker while identifying positive and
 negative features and critically analyzing the content. Enables the students to improve their
 speaking skills by observing, analyzing, and giving suggestions for improvement for a speech
 done by another speaker.
 Impromptu Speech
-(Different types of speeches such as agree/disagree, advantage/ disadvantage, experience) –
+(Different types of speeches such as agree/disagree, advantage/ disadvantage, experience) to
 create awareness about different types of speeches and how to organize them. Enhances the
 ability to talk about different topics using different organizational patterns. Creativity and
 confidence in speaking emphasized.
-Interview Skills –
+Interview Skills to
 Ability to prepare and face an interview in an effective and professional manner. Acquire the
 necessary rudiments of language, skills, and attitudes to answer questions at an interview with
 confidence.</div></section><section class="program-course__detail"><h5>Teaching and learning methods</h5><div>● Classroom lectures, group activities and assignments</div></section><section class="program-course__detail"><h5>Continuous assessment (40%)</h5><div>Assignments (Ice breaker speech, Technical
@@ -2649,7 +2650,7 @@ ILO3: make video clips using digital animation.</div></section><section class="p
 30%
 Project report 20%
 )
--</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50% · Practical: (% · Other: - Project presentation individual contribution 35 % Project presentation group contribution 15 %</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3080</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 6/8</span><span class="program-course__credits">2 credits</span></div>
+-</div></section><section class="program-course__detail"><h5>Final assessment</h5><div>Overall: 50%, Practical: (% , Other: - Project presentation individual contribution 35 % Project presentation group contribution 15 %</div></section></div></details></article><article class="program-course"><div class="program-course__topline"><span class="program-course__code">EF3080</span><span class="program-course__tag">Elective</span><span class="program-course__tag">Semesters 6/8</span><span class="program-course__credits">2 credits</span></div>
       <h4 class="program-course__name">Mindfulness for Engineers</h4><details class="program-course__details"><summary>Course details</summary><div class="program-course__detail-list"><p class="program-course__hours">100 notional hours</p><section class="program-course__detail"><h5>Course aims</h5><div>● To develop mindfulness as a lifestyle among young engineers.</div></section><section class="program-course__detail"><h5>Intended learning outcomes</h5><div>On successful completion of the course, the students should be able to;
 ILO1: identify basics of mindfulness, advantageous and different stages of it;
 ILO2: describe medical, physiological backgrounds of mindfulness and recent
@@ -2826,7 +2827,7 @@ parametric estimation, three-point estimation, cost of quality, reverse analysis
 bid analysis, project management estimating software and expert judgment; services and
 product costing: activity-based costing vs traditional costing.
 Investment Decisions:
-Process of capital budgeting; capital budgeting techniques – ARR, payback, NPV, IRR;
+Process of capital budgeting; capital budgeting techniques to ARR, payback, NPV, IRR;
 effect of risk; inflation and tax on investment decisions; lifecycle costing;
 cost-volume-profit (break-even) analysis and decision making.
 Financing Decision:
@@ -2866,7 +2867,7 @@ The law Relating to Partnerships:
 Formalities in establishing a partnership; business names legislation; JVs and partnerships;
 rights and duties between partners.
 Company Law:
-Nature of a company – &#x27;separate legal entity&#x27;; lifting the corporate veil; types of companies;
+Nature of a company to &#x27;separate legal entity&#x27;; lifting the corporate veil; types of companies;
 company registration; company liquidation.
 Intellectual Property:
 Types of IP; patents; prior to research; application for a patent; patent drafting; legal issues
