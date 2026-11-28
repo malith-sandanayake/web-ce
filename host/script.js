@@ -489,7 +489,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 7. Scroll-Triggered Staggered Reveal Choreography
   const revealTargets = document.querySelectorAll(
-    ".section-header, .b-media-text__container, .stat-card, .research-layout__intro, .research-panel, .startups__program-card-grid, .accordion-hub__header, .accordion-item"
+    ".section-header, .program-track-card, .stat-card, .research-layout__intro, .research-panel, .startups__program-card-grid, .accordion-hub__header, .accordion-item"
   );
 
   revealTargets.forEach((el) => {

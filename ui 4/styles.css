@@ -1653,184 +1653,169 @@ footer[id],
   font-size: 16px;
 }
 
-/* PeraCom Deep Maroon .b-media-text 3-row alternating showcase for Degree Programs */
-.harvard-programs {
+/* PeraCom 3-Column Architectural Degree & Research Showcase */
+.programs-showcase {
   background:
     radial-gradient(900px circle at 15% 18%, var(--tok-c106), transparent 62%),
     radial-gradient(720px circle at 88% 78%, var(--tok-c107), transparent 58%),
     var(--tok-c108);
   color: var(--color-parchment);
-  padding-top: var(--spacer-60);
-  padding-bottom: var(--spacer-30);
+  padding: var(--spacer-60) 0;
 }
 
-.harvard-programs__intro {
-  padding-bottom: var(--spacer-30);
+.programs-showcase__header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px 40px;
+  align-items: end;
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
+  border-bottom: 1px solid rgba(252, 251, 250, 0.14);
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
-.harvard-programs__intro .section-title {
-  font-size: clamp(2.25rem, 4vw, 3.25rem);
-  line-height: 1.14;
+@media (min-width: 860px) {
+  .programs-showcase__header {
+    grid-template-columns: 1.25fr 0.9fr;
+  }
 }
 
-.harvard-programs__lead {
+.programs-showcase__header .section-title {
+  margin-bottom: 0;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.12;
+}
+
+.programs-showcase__lead {
   margin: 0;
   color: var(--tok-c109);
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
-  max-width: 680px;
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.6;
 }
 
-.b-media-text {
-  margin: 0;
-  padding: var(--spacer-30) 0;
-  position: relative;
-  z-index: 2;
+.programs-showcase__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
 }
 
-@media (min-width: 960px) {
-  .b-media-text {
-    padding: var(--spacer-50) 0;
-    z-index: auto;
+@media (min-width: 720px) {
+  .programs-showcase__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.b-media-text__container {
+@media (min-width: 1040px) {
+  .programs-showcase__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+  }
+}
+
+.program-track-card {
   display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-}
-
-@media (min-width: 960px) {
-  .b-media-text__container {
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 0;
-  }
-
-  .c-block--layout-right .b-media-text__container {
-    flex-direction: row-reverse;
-  }
-
-  .c-block--layout-left .b-media-text__container {
-    flex-direction: row;
-  }
-}
-
-.b-media-text__media {
-  width: 100%;
-}
-
-@media (min-width: 960px) {
-  .b-media-text__media {
-    flex: 0 0 auto;
-    width: 50%;
-    z-index: 2;
-  }
-}
-
-.b-media-text__img-wrap,
-.c-image {
-  margin: 0;
+  flex-direction: column;
+  background: rgba(14, 14, 14, 0.28);
+  border: 1px solid rgba(252, 251, 250, 0.14);
+  border-radius: 10px;
   overflow: hidden;
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.c-image__image {
+.program-track-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(252, 251, 250, 0.34);
+  background: rgba(14, 14, 14, 0.42);
+}
+
+.program-track-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #140909;
+}
+
+.program-track-card__media img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.65s var(--ease-out-expo);
 }
 
-
-
-.b-media-text__content {
-  width: 100%;
+.program-track-card:hover .program-track-card__media img {
+  transform: scale(1.04);
 }
 
-@media (min-width: 960px) {
-  .b-media-text__content {
-    flex: 0 0 auto;
-    width: 50%;
-    align-self: center;
-  }
-
-  .c-block--layout-right .b-media-text__content-container {
-    padding-left: 0;
-    padding-right: var(--spacer-60);
-  }
-
-  .c-block--layout-left .b-media-text__content-container {
-    padding-left: var(--spacer-60);
-    padding-right: 0;
-  }
-}
-
-.b-media-text__title {
-  margin: 0 0 20px;
-  font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 3.6vw, 3.1rem);
-  font-style: normal;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1.12;
+.program-track-card__index {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(14, 14, 14, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(252, 251, 250, 0.2);
   color: var(--color-white);
-}
-
-.b-media-text__text p {
-  margin: 0;
-  color: var(--tok-c110);
-  font-size: clamp(1.125rem, 1.4vw, 1.32rem);
-  line-height: 1.65;
-}
-
-.c-content-block__cta {
-  margin: var(--spacer-30) 0 0;
-}
-
-.a-btn-secondary {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  color: var(--color-parchment);
-  cursor: pointer;
-  display: inline-flex;
   font-family: var(--font-sans);
-  font-size: 18px;
-  font-weight: 600;
-  gap: 14px;
-  line-height: 1.5;
-  padding: 0;
-  text-decoration: none;
-  transition: var(--transition);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.a-btn__arrow {
+.program-track-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 24px 24px 26px;
+}
+
+.program-track-card__meta {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(252, 251, 250, 0.7);
+  margin-bottom: 10px;
+}
+
+.program-track-card__title {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 1.8vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--color-white);
+}
+
+.program-track-card__desc {
+  margin: 0 0 22px;
+  color: var(--tok-c110);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}
+
+.program-track-card__link {
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid var(--tok-c111);
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
   color: var(--color-white);
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.3s var(--ease-spring);
+  text-decoration: none;
+  padding-top: 14px;
+  border-top: 1px solid rgba(252, 251, 250, 0.12);
+  transition: color 0.2s ease, gap 0.25s var(--ease-out-expo);
 }
 
-.a-btn-secondary:hover,
-.a-btn-secondary:focus-visible {
-  color: var(--color-white);
+.program-track-card__link:hover,
+.program-track-card__link:focus-visible {
+  color: #f3c4c4;
+  gap: 12px;
   outline: none;
-}
-
-.a-btn-secondary:hover .a-btn__arrow,
-.a-btn-secondary:focus-visible .a-btn__arrow {
-  background-color: var(--color-white);
-  border-color: var(--color-white);
-  color: var(--tok-c108);
-  transform: translateX(3px);
 }
 
 /* Compact Proof Metrics Ribbon (01 · Architectural Dark-Maroon Bridge) */
