@@ -2030,7 +2030,7 @@ footer[id],
 
 .stanford-research__title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
   font-weight: 400;
   font-size: clamp(2.5rem, 5vw, 4.15rem);
   line-height: 1.08;
