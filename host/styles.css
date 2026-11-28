@@ -14,7 +14,7 @@
   --color-slate: #8996a0;
   --color-parchment: #f3f4f4;
 
-  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
@@ -2030,7 +2030,7 @@ footer[id],
 
 .stanford-research__title {
   margin: 0;
-  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.5rem, 5vw, 4.15rem);
   line-height: 1.08;
