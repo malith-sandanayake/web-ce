@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Department of Computer Engineering (PeraCom) at the University of Peradeniya: undergraduate curriculum, research labs, student projects, and portals." />
+  <script>document.documentElement.classList.add("js");</script>
+  <title>Computer Engineering | PeraCom, University of Peradeniya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- University Brand Bar -->
+  <div class="brand-bar">
+    <div class="container brand-bar__inner">
+      <a href="https://www.pdn.ac.lk/" class="brand-bar__link" target="_blank" rel="noopener noreferrer">
+        University of Peradeniya
+      </a>
+      <span class="brand-bar__sep" aria-hidden="true">|</span>
+      <a href="https://eng.pdn.ac.lk/" class="brand-bar__link" target="_blank" rel="noopener noreferrer">
+        Faculty of Engineering
+      </a>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header" id="site-header">
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="container site-header__inner">
+      <a href="#top" class="site-header__brand" aria-label="PeraCom Home">
+        <img src="assets/uop-logo.png" alt="University of Peradeniya" class="site-header__uop-logo" />
+        <div class="site-header__titles">
+          <span class="site-header__dept">Department of Computer Engineering</span>
+          <span class="site-header__sub">PeraCom &middot; University of Peradeniya</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul class="site-nav__list">
+          <li><a href="programs.html" class="site-nav__link">Programs</a></li>
+          <li><a href="#research" class="site-nav__link">Research</a></li>
+          <li><a href="#startups" class="site-nav__link">Projects</a></li>
+          <li><a href="#news" class="site-nav__link">Latest</a></li>
+          <li><a href="#more" class="site-nav__link">Portals &amp; Info</a></li>
+          <li><a href="#footer" class="site-nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-header__actions">
+        <button
+          class="search-toggle"
+          id="search-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-search-bar"
+          aria-label="Toggle Search"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Toggle Menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar Drawer -->
+    <div class="search-drawer" id="site-search-bar" hidden>
+      <div class="container search-drawer__inner">
+        <form class="search-form" id="search-form" role="search">
+          <label for="search-input" class="sr-only">Search PeraCom</label>
+          <input
+            type="search"
+            id="search-input"
+            class="search-form__input"
+            placeholder="Search courses, research labs, people, or projects..."
+          />
+          <button type="submit" class="btn btn--primary">Search</button>
+        </form>
+        <p class="search-drawer__hint" id="search-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <ul class="mobile-nav__list">
+        <li><a href="programs.html" class="mobile-nav__link">Degree Programs</a></li>
+        <li><a href="#research" class="mobile-nav__link">Research &amp; Impact</a></li>
+        <li><a href="#startups" class="mobile-nav__link">Projects</a></li>
+        <li><a href="#news" class="mobile-nav__link">Latest Highlights</a></li>
+        <li><a href="#more" class="mobile-nav__link">Portals &amp; Info</a></li>
+        <li><a href="#footer" class="mobile-nav__link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Collapsed Corner Glass Sandwich Button (appears after scrolling past Proof/Ranking section) -->
+  <button
+    type="button"
+    class="glass-corner-trigger"
+    id="glass-corner-trigger"
+    aria-expanded="false"
+    aria-controls="glass-sidebar"
+    aria-label="Open Navigation Sidebar"
+  >
+    <span class="glass-corner-trigger__bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <!-- Click-away Backdrop & Upper-Right Floating Glass Sidebar -->
+  <div class="glass-sidebar-backdrop" id="glass-sidebar-backdrop" hidden></div>
+  <aside
+    class="glass-sidebar"
+    id="glass-sidebar"
+    aria-label="Quick Navigation Sidebar"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="glass-sidebar__header">
+      <a href="#top" class="glass-sidebar__brand" aria-label="Back to top of PeraCom">
+        <img src="assets/uop-logo.png" alt="University of Peradeniya" class="glass-sidebar__logo" />
+        <div class="glass-sidebar__titles">
+          <span class="glass-sidebar__title">PeraCom</span>
+          <span class="glass-sidebar__subtitle">Computer Engineering</span>
+        </div>
+      </a>
+      <button
+        type="button"
+        class="glass-sidebar__close"
+        id="glass-sidebar-close"
+        aria-label="Close Navigation Sidebar"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="glass-sidebar__nav" aria-label="Sidebar Navigation">
+      <ul class="glass-sidebar__list">
+        <li style="--item-index: 0">
+          <a href="programs.html" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Programs</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li style="--item-index: 1">
+          <a href="#research" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Research</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li style="--item-index: 2">
+          <a href="#startups" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Projects</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li style="--item-index: 3">
+          <a href="#news" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Latest</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li style="--item-index: 4">
+          <a href="#more" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Portals &amp; Info</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+        <li style="--item-index: 5">
+          <a href="#footer" class="glass-sidebar__link">
+            <span class="glass-sidebar__link-text">Contact</span>
+            <span class="glass-sidebar__link-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <form class="glass-sidebar__search" id="sidebar-search-form" role="search">
+      <label for="sidebar-search-input" class="sr-only">Search PeraCom</label>
+      <input
+        type="search"
+        id="sidebar-search-input"
+        class="glass-sidebar__search-input"
+        placeholder="Jump to labs, courses, events..."
+      />
+      <button type="submit" class="glass-sidebar__search-btn" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+    </form>
+    <p class="glass-sidebar__hint" id="sidebar-search-feedback" aria-live="polite"></p>
+  </aside>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__mesh" aria-hidden="true"></div>
+      <div class="container hero__content">
+                <h1 class="hero__title">Computer Engineering</h1>
+        <p class="hero__subtitle">
+          Preparing students to engineer resilient, transformative computing systems for the world.
+        </p>
+      </div>
+    </section>
+
+    <!-- 01 · Proof Metrics Ribbon (Immediate Verification after Hero) -->
+    <section class="proof-ribbon" id="impact" aria-label="Department Impact by the Numbers">
+      <div class="container">
+        <div class="stats-grid stats-grid--ribbon">
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="600">600+</span>
+            <span class="stat-card__label">Open-Source Student Projects</span>
+            <span class="stat-card__sub">Published across cepdnaclk</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="100">100%</span>
+            <span class="stat-card__label">Industrial Training Placement</span>
+            <span class="stat-card__sub">6-month engineering internships</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="6">6+</span>
+            <span class="stat-card__label">Specialized Research Labs</span>
+            <span class="stat-card__sub">AI, Robotics, Embedded &amp; Security</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card__number" data-count="20">20+</span>
+            <span class="stat-card__label">Years of Computing Excellence</span>
+            <span class="stat-card__sub">Accredited B.Sc.Eng. &amp; PG cohorts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Learn & Qualify: Degree Programs (Harvard.edu alternating editorial style) -->
+    <section class="harvard-programs" id="academics" aria-labelledby="academics-heading">
+      <div class="l-container harvard-programs__intro">
+        <span class="section-tag section-tag--light">Academics</span>
+        <h2 class="section-title section-title--light" id="academics-heading">Computer Engineering Degree Programs</h2>
+        <p class="harvard-programs__lead">
+          From accredited undergraduate foundations to postgraduate research and open-source industry builds.
+        </p>
+      </div>
+
+      <article class="c-block b-media-text t-theme--light t-button-theme--white c-block--layout-right c-block--width-grid content-vertical">
+        <div class="b-media-text__container l-container">
+          <div class="b-media-text__media">
+            <div class="b-media-text__img-wrap">
+              <figure class="c-image">
+                <img
+                  decoding="async"
+                  loading="lazy"
+                  width="1536"
+                  height="1152"
+                  class="c-image__image"
+                  src="assets/program-ug.jpg"
+                  alt="Computer Engineering undergraduates collaborating on software and hardware systems"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="b-media-text__content">
+            <div class="c-block__content-block c-block__header b-media-text__content-container c-content-block c-content-block--layout-left">
+              <h3 class="c-block__title b-media-text__title h3 c-content-block__title">
+                B.Sc.Eng. in Computer Engineering
+              </h3>
+              <div class="c-content-block__content-wrap">
+                <div class="c-block__description b-media-text__text t-sink s-sink c-content-block__content">
+                  <p>
+                    A rigorous four-year accredited engineering degree combining digital logic, computer architecture,
+                    algorithms, operating systems, AI, and capstone design projects.
+                  </p>
+                </div>
+                <p class="c-content-block__cta">
+                  <a
+                    class="c-block__cta-link a-btn a-btn-secondary a-btn--arrow-right c-content-block__cta-link"
+                    href="https://www.ce.pdn.ac.lk/academics/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="a-btn__arrow" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="a-btn__text">Curriculum &amp; Courses</span>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="c-block b-media-text t-theme--light t-button-theme--white c-block--layout-left c-block--width-grid content-vertical">
+        <div class="b-media-text__container l-container">
+          <div class="b-media-text__media">
+            <div class="b-media-text__img-wrap">
+              <figure class="c-image">
+                <img
+                  decoding="async"
+                  loading="lazy"
+                  width="1536"
+                  height="1152"
+                  class="c-image__image"
+                  src="assets/program-pg.jpg"
+                  alt="Postgraduate research seminar and mentorship in Computer Engineering"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="b-media-text__content">
+            <div class="c-block__content-block c-block__header b-media-text__content-container c-content-block c-content-block--layout-left">
+              <h3 class="c-block__title b-media-text__title h3 c-content-block__title">
+                M.Sc., M.Phil. &amp; Ph.D. Research
+              </h3>
+              <div class="c-content-block__content-wrap">
+                <div class="c-block__description b-media-text__text t-sink s-sink c-content-block__content">
+                  <p>
+                    Advanced research degrees mentoring scholars in machine learning, computer vision, cybersecurity,
+                    bioinformatics, and modern embedded architectures.
+                  </p>
+                </div>
+                <p class="c-content-block__cta">
+                  <a
+                    class="c-block__cta-link a-btn a-btn-secondary a-btn--arrow-right c-content-block__cta-link"
+                    href="https://www.ce.pdn.ac.lk/research/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="a-btn__arrow" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="a-btn__text">Postgraduate Research</span>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="c-block b-media-text t-theme--light t-button-theme--white c-block--layout-right c-block--width-grid content-vertical">
+        <div class="b-media-text__container l-container">
+          <div class="b-media-text__media">
+            <div class="b-media-text__img-wrap">
+              <figure class="c-image">
+                <img
+                  decoding="async"
+                  loading="lazy"
+                  width="1536"
+                  height="1152"
+                  class="c-image__image"
+                  src="assets/program-projects.jpg"
+                  alt="PeraCom student cohort showcasing open-source engineering projects"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <div class="b-media-text__content">
+            <div class="c-block__content-block c-block__header b-media-text__content-container c-content-block c-content-block--layout-left">
+              <h3 class="c-block__title b-media-text__title h3 c-content-block__title">
+                Projects &amp; Industry Internships
+              </h3>
+              <div class="c-content-block__content-wrap">
+                <div class="c-block__description b-media-text__text t-sink s-sink c-content-block__content">
+                  <p>
+                    Every cohort builds open-source hardware and software systems hosted on our department repository and
+                    completes structured industrial training with leading tech partners.
+                  </p>
+                </div>
+                <p class="c-content-block__cta">
+                  <a
+                    class="c-block__cta-link a-btn a-btn-secondary a-btn--arrow-right c-content-block__cta-link"
+                    href="https://projects.ce.pdn.ac.lk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="a-btn__arrow" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                    <span class="a-btn__text">Browse Student Projects</span>
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Harvard-inspired Spotlight Faculty Strip ("Our PeraCom experts") -->
+    <section class="experts-spotlight" id="experts" aria-labelledby="experts-heading">
+      <div class="container">
+        <header class="experts-spotlight__header">
+          <h2 class="experts-spotlight__title" id="experts-heading">Our PeraCom experts</h2>
+          <div class="experts-spotlight__controls" role="group" aria-label="Faculty strip navigation">
+            <button type="button" class="experts-spotlight__btn" id="experts-prev-btn" aria-label="Previous faculty member">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M9.613 2.62 5.107 7.124h9.137v1.75H5.107l4.506 4.506-1.238 1.238-6-6L1.756 8l.619-.62 6-6 1.238 1.24Z"></path>
+              </svg>
+            </button>
+            <button type="button" class="experts-spotlight__btn" id="experts-next-btn" aria-label="Next faculty member">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="m6.387 2.62 4.506 4.505H1.756v1.75h9.137l-4.506 4.506 1.238 1.238 6-6L14.245 8l-.618-.62-6-6-1.239 1.24Z"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="experts-strip__viewport" id="experts-viewport">
+          <div class="experts-strip__track" id="experts-track">
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/asitha-bandaranayake.jpg" alt="Dr. Asitha Bandaranayake" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Asitha Bandaranayake</h3>
+                <p class="expert-card__desc">Head of Department &amp; Senior Lecturer focusing on Artificial Intelligence, Machine Learning, Generative AI applications, and Smart Agriculture.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/asitha-bandaranayake/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Asitha Bandaranayake"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/roshan-ragel.jpg" alt="Prof. Roshan G. Ragel" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Prof. Roshan G. Ragel</h3>
+                <p class="expert-card__desc">Professor leading research in Embedded Systems, IoT, Accelerated Computing, and System Reliability &amp; Security.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/roshan-ragel/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Prof. Roshan G. Ragel"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/kamalanath-samarakoon.jpg" alt="Prof. Kamalanath Samarakoon" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Prof. Kamalanath Samarakoon</h3>
+                <p class="expert-card__desc">Professor researching Supervisory Control &amp; Data Acquisition, Computer Control in Power Systems, and Smart Industrial Systems.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/kamalanath-samarakoon/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Prof. Kamalanath Samarakoon"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/manjula-sandirigama.jpg" alt="Prof. Manjula Sandirigama" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Prof. Manjula Sandirigama</h3>
+                <p class="expert-card__desc">Associate Professor specializing in Secure Protocols, Data Security, Intellectual Property, and Technology &amp; Law.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/manjula-sandirigama/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Prof. Manjula Sandirigama"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/damayanthi-herath.jpg" alt="Dr. Damayanthi Herath" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Damayanthi Herath</h3>
+                <p class="expert-card__desc">Senior Lecturer (PhD, University of Melbourne) mentoring students in computational intelligence, bioinformatics, and research methods.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/damayanthi-herath/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Damayanthi Herath"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/isuru-nawinne.jpg" alt="Dr. Isuru Nawinne" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Isuru Nawinne</h3>
+                <p class="expert-card__desc">Senior Lecturer exploring Computer Architecture, AI Acceleration, FPGA-based Systems, and Multi-Agent Robotics.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/isuru-nawinne/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Isuru Nawinne"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/sampath-deegalla.jpg" alt="Dr. Sampath Deegalla" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Sampath Deegalla</h3>
+                <p class="expert-card__desc">Senior Lecturer advancing research in Artificial Intelligence, Data Science, and Machine Learning applications.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/sampath-deegalla/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Sampath Deegalla"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/suneth-namal-karunarathna.jpg" alt="Dr. Suneth Namal Karunarathna" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Suneth Namal Karunarathna</h3>
+                <p class="expert-card__desc">Senior Lecturer researching Network Security, Mobility Management, Fast Initial Authentication, and Load Balancing.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/suneth-namal-karunarathna/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Suneth Namal Karunarathna"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/swarnalatha-radhakrishnan.jpg" alt="Dr. Swarnalatha Radhakrishnan" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Swarnalatha Radhakrishnan</h3>
+                <p class="expert-card__desc">Senior Lecturer specializing in Computer Architecture, Embedded Systems, Computer Interfacing, and Memory Hierarchy Design.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/swarnalatha-radhakrishnan/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Swarnalatha Radhakrishnan"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/upul-jayasinghe.jpg" alt="Dr. Upul Jayasinghe" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Dr. Upul Jayasinghe</h3>
+                <p class="expert-card__desc">Senior Lecturer teaching and researching Machine Learning &amp; Data Mining, Neural Networks, and Image Processing.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/upul-jayasinghe/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Dr. Upul Jayasinghe"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/biswajith-dissanayake.jpg" alt="Mr. Biswajith Dissanayake" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Mr. Biswajith Dissanayake</h3>
+                <p class="expert-card__desc">Lecturer (Probationary) with expertise in Computer Engineering, Software Systems, and Information Technology.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/biswajith-dissanayake/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Mr. Biswajith Dissanayake"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/mathiyalagan-mathusha.jpg" alt="Mrs. Mathiyalagan Mathusha" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Mrs. Mathiyalagan Mathusha</h3>
+                <p class="expert-card__desc">Lecturer (Probationary) researching Computer Vision and Semi-supervised Machine Learning.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/mathiyalagan-mathusha/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Mrs. Mathiyalagan Mathusha"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/thilina-gunarathne.jpg" alt="Mr. Thilina Gunarathne" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Mr. Thilina Gunarathne</h3>
+                <p class="expert-card__desc">Lecturer (Probationary) focusing on Machine Learning, Data Science, Image Processing, and Artificial Intelligence.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/thilina-gunarathne/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Mr. Thilina Gunarathne"></a>
+            </article>
+
+            <article class="expert-card">
+              <div class="expert-card__media">
+                <img src="assets/faculty/yasodha-vimukthi.jpg" alt="Ms. Yasodha Vimukthi" loading="eager" />
+              </div>
+              <div class="expert-card__content">
+                <h3 class="expert-card__title">Ms. Yasodha Vimukthi</h3>
+                <p class="expert-card__desc">Lecturer (Probationary) exploring Computational Epidemiology, AI for Healthcare, and Complex Network Analysis.</p>
+                <span class="expert-card__cta" aria-hidden="true">View lab <span class="expert-card__arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+              </div>
+              <a class="expert-card__link" href="https://people.ce.pdn.ac.lk/staff/academic/yasodha-vimukthi/" target="_blank" rel="noopener noreferrer" aria-label="View profile of Ms. Yasodha Vimukthi"></a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Innovate: Research for a Better World (Stanford-style Chapter + Domain Stats) -->
+    <section class="stanford-research" id="research" aria-labelledby="stanford-research-heading">
+      <div class="stanford-research__intro">
+        <div class="stanford-research__container">
+          <header class="stanford-research__header">
+            <h2 class="stanford-research__title" id="stanford-research-heading">Engineering for a Smarter World</h2>
+            <p class="stanford-research__desc">
+              From autonomous edge robotics and RISC-V silicon to resilient cloud software and applied AI, PeraCom
+              researchers and undergraduates build open-source systems that tackle real-world challenges across Sri
+              Lanka and beyond.
+            </p>
+            <a class="stanford-research__cta" href="https://www.ce.pdn.ac.lk/research/" target="_blank" rel="noopener noreferrer">
+              Explore Our Research
+              <span class="sr-only"> Read more about research at PeraCom.</span>
+            </a>
+          </header>
+
+          <div class="stanford-research__media">
+            <img
+              src="assets/carousel-5-pera-swarm-desktop.jpg"
+              alt="PeraSwarm autonomous robots glowing inside the PeraCom robotics laboratory testbed"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="stanford-research__stats-wrap">
+        <div class="stanford-research__stats-box">
+          <ul class="stanford-research__stats-grid" aria-label="PeraCom project domains and counts on projects.ce.pdn.ac.lk">
+            <li>
+              <a class="stanford-stat-card" href="https://projects.ce.pdn.ac.lk/3yp/" target="_blank" rel="noopener noreferrer">
+                <h3 class="stanford-stat-card__domain">Cyber-Physical, IoT &amp; Architecture</h3>
+                <p class="stanford-stat-card__label">
+                  Autonomous robotics, RISC-V silicon, FPGA systems, and edge sensor networks
+                </p>
+                <div class="stanford-stat-card__count">
+                  <div class="stanford-stat-card__number-row">
+                    <span class="stanford-stat-number" data-target="250">250</span><span class="stanford-stat-card__plus" aria-hidden="true">+</span>
+                  </div>
+                  <span class="stanford-stat-card__unit">projects</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="stanford-stat-card" href="https://projects.ce.pdn.ac.lk/co2060/" target="_blank" rel="noopener noreferrer">
+                <h3 class="stanford-stat-card__domain">Software Systems, Cloud &amp; Databases</h3>
+                <p class="stanford-stat-card__label">
+                  Full-stack platforms, distributed cloud services, and scalable data architectures
+                </p>
+                <div class="stanford-stat-card__count">
+                  <div class="stanford-stat-card__number-row">
+                    <span class="stanford-stat-number" data-target="220">220</span><span class="stanford-stat-card__plus" aria-hidden="true">+</span>
+                  </div>
+                  <span class="stanford-stat-card__unit">projects</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="stanford-stat-card" href="https://projects.ce.pdn.ac.lk/4yp/" target="_blank" rel="noopener noreferrer">
+                <h3 class="stanford-stat-card__domain">Interdisciplinary Research &amp; Capstones</h3>
+                <p class="stanford-stat-card__label">
+                  Applied investigations in healthcare tech, smart agriculture, and bioinformatics
+                </p>
+                <div class="stanford-stat-card__count">
+                  <div class="stanford-stat-card__number-row">
+                    <span class="stanford-stat-number" data-target="190">190</span><span class="stanford-stat-card__plus" aria-hidden="true">+</span>
+                  </div>
+                  <span class="stanford-stat-card__unit">projects</span>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="stanford-stat-card" href="https://projects.ce.pdn.ac.lk/co544/" target="_blank" rel="noopener noreferrer">
+                <h3 class="stanford-stat-card__domain">AI, Neural Networks &amp; Vision</h3>
+                <p class="stanford-stat-card__label">
+                  Deep learning, computer vision, medical diagnostics, and intelligent predictive models
+                </p>
+                <div class="stanford-stat-card__count">
+                  <div class="stanford-stat-card__number-row">
+                    <span class="stanford-stat-number" data-target="50">50</span><span class="stanford-stat-card__plus" aria-hidden="true">+</span>
+                  </div>
+                  <span class="stanford-stat-card__unit">projects</span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider-wrapper" aria-hidden="true"></div>
+
+    <!-- See the latest from PeraCom (Squeezy Carousel) -->
+    <section class="section events-section-container" id="news" aria-labelledby="events-carousel-heading">
+      <div class="container events-carousel">
+        <header class="events-carousel__header">
+          <div class="events-carousel__header-content">
+            <span class="section-tag">Highlights</span>
+            <h2 class="hds-heading events-carousel__header-title hds-heading--lg" id="events-carousel-heading">What’s happening</h2>
+            <p class="hds-heading events-carousel__header-subtitle hds-heading--lg hds-heading--subdued">See the latest from PeraCom.</p>
+          </div>
+          <div class="events-carousel__controls" role="group" aria-label="Carousel navigation">
+            <button type="button" class="hds-ui-button hds-ui-button--quiet" id="squeezy-prev-btn" aria-label="Previous slide">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M9.613 2.62 5.107 7.124h9.137v1.75H5.107l4.506 4.506-1.238 1.238-6-6L1.756 8l.619-.62 6-6 1.238 1.24Z"></path>
+              </svg>
+            </button>
+            <button type="button" class="hds-ui-button hds-ui-button--quiet" id="squeezy-next-btn" aria-label="Next slide">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="m6.387 2.62 4.506 4.505H1.756v1.75h9.137l-4.506 4.506 1.238 1.238 6-6L14.245 8l-.618-.62-6-6-1.239 1.24Z"></path>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Desktop / Tablet Squeezy Carousel -->
+        <div class="squeezy-carousel" id="squeezy-carousel">
+          <canvas class="squeezy-carousel__canvas" id="squeezy-carousel-canvas" aria-hidden="true"></canvas>
+          <div class="squeezy-carousel__items-details-container" id="squeezy-details-container">
+            <div class="squeezy-carousel__item-details" style="transform:translateX(0%);pointer-events:auto;opacity:1" aria-hidden="false">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">PeraCom sweeps 2026 national engineering podiums.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Across SLASSCOM Xcellerate, IEEE FYP Arena, AgriTech Start-up Spark, and IDEALIZE 2026, Peradeniya Computer Engineering teams earned top national honors.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/" target="_blank" rel="noopener noreferrer" tabindex="0">
+                Explore latest news
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-0"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-0)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-100%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">Grok Bot Meetup Kandy hosted at PeraCom.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Builders, students, and AI enthusiasts gathered at the Department of Computer Engineering Main Hall for live Grok Bot agent demos, walkthroughs, and Q&amp;A.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/events/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                Explore PeraCom events
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-1"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-1)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-200%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">Peradeniya coders shine in IEEEXtreme global challenge.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">From ACES Coders training sessions to global 24-hour competitive programming milestones, University of Peradeniya teams rank among the world’s top contenders.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://ieeextreme.org/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                Explore IEEEXtreme
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-2"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-2)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-300%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">600+ open-source projects power PeraCom Smart City.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Showcasing 23 interactive exhibits at EngEx 2025 alongside PEBO desk companions and 600+ student builds published across cepdnaclk repositories.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://projects.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                Browse projects
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-3"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-3)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-400%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">OceanEyes wins 1st place at IEEE Code with WIE 2025.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Out of 100 competing teams, final-year PeraCom undergraduates engineered an autonomous sea pollution detection system powered by intelligent sensing and ML.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2025-10-21-PeraCom-Undergraduates-first-place-Code-with-WIE-2025.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Read about OceanEyes winning Code with WIE 2025">
+                Read the story
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-4"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-4)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-500%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">Global researchers &amp; alumni join PeraCom Seminars.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Over 30 seminars and career prospect sessions connecting Computer Engineering students with international researchers, faculty mentors, and industry leaders.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.youtube.com/channel/UCK3iLe5Mt5eEHTlviEfZVkg" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Watch PeraCom Seminars on YouTube">
+                Watch seminars
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-5"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-5)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-600%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">Team Smart IV wins 1st Runner-Up at NetX IoT 2026.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">E21 undergraduates engineered a medical IoT infusion monitor that tracks hospital IV drip flow in real time and delivers alerts via mobile and desktop apps.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2026-09-15-NetX-2026.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Read about Team Smart IV at NetX IoT Challenge 2026">
+                See Smart IV
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-6"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-6)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-700%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">Pera Swarm &amp; Team ResQ advance embedded robotics.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">From our remotely accessible multi-robot testbed at cepdnaclk to Team ResQ’s sensor-fitted CPR feedback system placing 3rd at IEEE FYP Arena 2026.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://projects.ce.pdn.ac.lk/pera-swarm/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                Explore Pera Swarm
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-7"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-7)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-800%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">OrthoPAR wins Agentic AI Challenge at IDEALIZE 2026.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">Selected from 1,700+ registrations, Team OrthoPAR built a clinician-reviewed Agentic AI platform for 3D intraoral dental PAR scoring and clinical summaries.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2026-09-29-IDEALIZE-2026.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Read announcement on OrthoPAR winning IDEALIZE 2026">
+                Read announcement
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-8"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-8)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+
+            <div class="squeezy-carousel__item-details" style="transform:translateX(-900%);pointer-events:none;opacity:0" aria-hidden="true">
+              <div class="squeezy-carousel__item-copy">
+                <h3 class="hds-heading hds-heading--sm hds-heading--inline">ACES Coders &amp; Xcellerate unite 267 competitors.</h3>
+                <p class="hds-heading hds-heading--sm hds-heading--subdued hds-heading--inline">From ACES Coders V11.0’s 17-hour programming marathon with 91 teams to Team Spectraleaf earning 3rd place among 150+ teams at SLASSCOM Xcellerate 2026.</p>
+              </div>
+              <a class="hds-button hds-button--secondary" href="https://www.ce.pdn.ac.lk/events/2025-10-28-ACES-coders-V11.html" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                Explore ACES events
+                <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><defs><clipPath id="hds-arrow-9"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs><g clip-path="url(#hds-arrow-9)"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></g></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div aria-live="polite" aria-atomic="true" class="sr-only" id="squeezy-live-status">Item 1 of 10: PeraCom sweeps 2026 national engineering podiums.</div>
+
+        <!-- Mobile Horizontal Snap Carousel -->
+        <div class="events-mobile-carousel">
+          <div class="carousel__section-container mobile-carousel">
+            <ul role="list" class="carousel__scroller mobile-carousel__scroller" id="events-mobile-scroller">
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:0">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="PeraCom Highlights 2026 graphic" class="events-mobile-carousel-card__image" src="assets/carousel-0-highlights-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">PeraCom sweeps 2026 national engineering podiums.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Across SLASSCOM Xcellerate, IEEE FYP Arena, AgriTech Start-up Spark, and IDEALIZE 2026, Peradeniya Computer Engineering teams earned top national honors.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/" target="_blank" rel="noopener noreferrer">
+                      Explore latest news
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:1">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="1600" height="1064" alt="Grok Bot Meetup Kandy speaker presenting inside the PeraCom Main Hall at University of Peradeniya" class="events-mobile-carousel-card__image" style="object-position: 62% center;" src="assets/grokbots.jpeg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">Grok Bot Meetup Kandy hosted at PeraCom.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Builders, students, and AI enthusiasts gathered at the Department of Computer Engineering Main Hall for live Grok Bot agent demos, walkthroughs, and Q&amp;A.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/events/" target="_blank" rel="noopener noreferrer">
+                      Explore PeraCom events
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:2">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="IEEEXtreme and PeraCom black poster with upper-left logos and bottom-right shattering glass effect" class="events-mobile-carousel-card__image" src="assets/carousel-9-ieeextreme-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">Peradeniya coders shine in IEEEXtreme global challenge.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">From ACES Coders training sessions to global 24-hour competitive programming milestones, University of Peradeniya teams rank among the world’s top contenders.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://ieeextreme.org/" target="_blank" rel="noopener noreferrer">
+                      Explore IEEEXtreme
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:3">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="PeraCom student cohort at EngEx Smart City exhibition" class="events-mobile-carousel-card__image" src="assets/carousel-1-smart-city-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">600+ open-source projects power PeraCom Smart City.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Showcasing 23 interactive exhibits at EngEx 2025 alongside PEBO desk companions and 600+ student builds published across cepdnaclk repositories.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://projects.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer">
+                      Browse projects
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:4">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="OceanEyes autonomous sea pollution detection system prototype" class="events-mobile-carousel-card__image" src="assets/carousel-2-oceaneyes-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">OceanEyes wins 1st place at IEEE Code with WIE 2025.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Out of 100 competing teams, final-year PeraCom undergraduates engineered an autonomous sea pollution detection system powered by intelligent sensing and ML.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2025-10-21-PeraCom-Undergraduates-first-place-Code-with-WIE-2025.html" target="_blank" rel="noopener noreferrer">
+                      Read the story
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:5">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="PeraCom Seminar presentation with students in the Computer Engineering laboratory" class="events-mobile-carousel-card__image" src="assets/carousel-3-seminars-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">Global researchers &amp; alumni join PeraCom Seminars.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Over 30 seminars and career prospect sessions connecting Computer Engineering students with international researchers, faculty mentors, and industry leaders.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.youtube.com/channel/UCK3iLe5Mt5eEHTlviEfZVkg" target="_blank" rel="noopener noreferrer">
+                      Watch seminars
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:6">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="Team Smart IV receiving 1st Runner-Up honors at NetX IoT Challenge 2026" class="events-mobile-carousel-card__image" src="assets/carousel-4-smart-iv-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">Team Smart IV wins 1st Runner-Up at NetX IoT 2026.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">E21 undergraduates engineered a medical IoT infusion monitor that tracks hospital IV drip flow in real time and delivers alerts via mobile and desktop apps.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2026-09-15-NetX-2026.html" target="_blank" rel="noopener noreferrer">
+                      See Smart IV
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:7">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="Pera Swarm autonomous robots glowing inside the PeraCom robotics testbed" class="events-mobile-carousel-card__image" src="assets/carousel-5-pera-swarm-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">Pera Swarm &amp; Team ResQ advance embedded robotics.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">From our remotely accessible multi-robot testbed at cepdnaclk to Team ResQ’s sensor-fitted CPR feedback system placing 3rd at IEEE FYP Arena 2026.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://projects.ce.pdn.ac.lk/pera-swarm/" target="_blank" rel="noopener noreferrer">
+                      Explore Pera Swarm
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:8">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="Agentic AI OrthoPAR architectural grid graphic" class="events-mobile-carousel-card__image" src="assets/carousel-6-orthopar-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">OrthoPAR wins Agentic AI Challenge at IDEALIZE 2026.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">Selected from 1,700+ registrations, Team OrthoPAR built a clinician-reviewed Agentic AI platform for 3D intraoral dental PAR scoring and clinical summaries.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/news/2026-09-29-IDEALIZE-2026.html" target="_blank" rel="noopener noreferrer">
+                      Read announcement
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class="carousel__item mobile-carousel__item" style="--carousel-item-index:9">
+                <div class="carousel__inner">
+                  <div class="events-mobile-carousel-card">
+                    <div class="events-mobile-carousel-card__media">
+                      <img loading="lazy" width="672" height="700" alt="Computer engineering students collaborating during ACES Coders" class="events-mobile-carousel-card__image" src="assets/carousel-7-aces-coders-mobile.jpg" />
+                    </div>
+                    <div class="events-mobile-carousel-card__title">
+                      <span class="hds-heading hds-heading--md hds-heading--inline">ACES Coders &amp; Xcellerate unite 267 competitors.</span>
+                      <span class="hds-heading squeezy-carousel__itemDescription hds-heading--md hds-heading--subdued hds-heading--inline">From ACES Coders V11.0’s 17-hour programming marathon with 91 teams to Team Spectraleaf earning 3rd place among 150+ teams at SLASSCOM Xcellerate 2026.</span>
+                    </div>
+                    <a class="hds-button events-mobile-carousel-card__link hds-button--secondary" href="https://www.ce.pdn.ac.lk/events/2025-10-28-ACES-coders-V11.html" target="_blank" rel="noopener noreferrer">
+                      Explore ACES events
+                      <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PeraCom Community & Social Showcase (mirrors ACES Launchpad banner) -->
+    <section class="section startups-section-container peracom-connect-section" id="peracom-connect" aria-labelledby="peracom-connect-heading">
+      <div class="peracom-connect">
+        <div class="peracom-connect__bg" aria-hidden="true"></div>
+        <div class="container peracom-connect__inner">
+          <div class="peracom-connect__content">
+            <h2 class="peracom-connect__title" id="peracom-connect-heading">
+              PeraCom Social.
+              <span>Follow weekly seminar highlights, student project demos, national hackathon wins, and life inside Computer Engineering.</span>
+            </h2>
+
+            <div class="peracom-connect__socials" role="list" aria-label="Official PeraCom Social Channels">
+              <a
+                href="https://www.instagram.com/peracom__/"
+                class="peracom-social-pill"
+                role="listitem"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+              >
+                <img src="assets/Instagram.svg" alt="" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.youtube.com/channel/UCK3iLe5Mt5eEHTlviEfZVkg"
+                class="peracom-social-pill"
+                role="listitem"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <img src="assets/YouTube.svg" alt="" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/school/university-of-peradeniya/"
+                class="peracom-social-pill"
+                role="listitem"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+              >
+                <img src="assets/LinkedIn.svg" alt="" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.tiktok.com/@peracom__?_t=ZS-8vF9rsdQG4l&_r=1"
+                class="peracom-social-pill"
+                role="listitem"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="TikTok"
+                title="TikTok"
+              >
+                <img src="assets/TikTok.svg" alt="" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.facebook.com/search/top?q=PeraCom"
+                class="peracom-social-pill"
+                role="listitem"
+                target="_blank"
+                rel="me noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+              >
+                <img src="assets/Facebook.svg" alt="" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div class="peracom-connect__visual">
+            <img src="assets/peracom-logo-clean.png" alt="PeraCom" class="peracom-connect__logo-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Build & Launch: PeraCom Projects -->
+    <section class="section startups-section-container" id="startups" aria-labelledby="startups-heading">
+      <div class="container">
+        <div class="section-row section-row-gap" style="--section-row-gap-mb:var(--hds-space-core-600);--section-row-gap-tb:var(--hds-space-core-400);--section-row-gap-dt:var(--hds-space-core-800)">
+          <header class="section-header section-header--title-span-5">
+            <div class="section-header__primary">
+              <h3 class="hds-heading section-header__title hds-heading--md" id="startups-heading">Turn bold ideas into projects that make an impact.</h3>
+              <div class="hds-button-group section-header__actions">
+                <a class="hds-button hds-button--primary" href="https://projects.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer">
+                  PeraCom Projects
+                  <span class="hds-nowrap-svg">
+                    <svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true">
+                      <defs><clipPath id="hds-startups-cta-arrow"><rect x="0" y="0" width="12" height="9"></rect></clipPath></defs>
+                      <g clip-path="url(#hds-startups-cta-arrow)">
+                        <g class="arrow-group">
+                          <rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect>
+                          <path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path>
+                        </g>
+                      </g>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+            <p class="hds-text section-header__description hds-text--lg hds-text--soft">
+              From AgriTech pioneers to national Agentic AI champions, PeraCom helps engineering teams build what’s next on resilient hardware and software foundations.
+            </p>
+          </header>
+
+          <section class="startups-carousel" aria-label="Project stories">
+            <div class="carousel-nav startups-carousel__nav carousel-nav--regular" role="group" aria-label="Project stories navigation">
+              <button type="button" class="hds-ui-button hds-ui-button--quiet" id="startups-prev-btn" aria-label="Previous team story" disabled>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M9.613 2.62 5.107 7.124h9.137v1.75H5.107l4.506 4.506-1.238 1.238-6-6L1.756 8l.619-.62 6-6 1.238 1.24Z"></path>
+                </svg>
+              </button>
+              <button type="button" class="hds-ui-button hds-ui-button--quiet" id="startups-next-btn" aria-label="Next team story">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="m6.387 2.62 4.506 4.505H1.756v1.75h9.137l-4.506 4.506 1.238 1.238 6-6L14.245 8l-.618-.62-6-6-1.239 1.24Z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="carousel__section-container case-study-carousel" id="startups-case-study-carousel" style="--case-study-carousel-card-max-width:332px;--case-study-carousel-card-fluid-width:26.27cqi;--carousel-hover-scale-target:1.036">
+              <ul role="list" id="startups-carousel-scroller" style="--carousel-hover-scale-target:1.036" class="carousel__scroller case-study-carousel__scroller">
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:0">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-11-01-AgriTech.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Smart Metrolac IoT rubber latex testing system" class="case-study-card__image" src="assets/startup-0-metrolac.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 210 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="2" y="10" width="24" height="24" rx="6" stroke="#ffffff" stroke-width="2.4" />
+                          <circle cx="14" cy="22" r="5" fill="#ffffff" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="21" font-weight="700" letter-spacing="-0.02em">Smart Metrolac</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Smart Metrolac wins 1st place at AgriTech Start-up Spark 2026.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read Smart Metrolac’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:1">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-09-29-IDEALIZE-2026.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team OrthoPAR champions at IDEALIZE 2026" class="case-study-card__image" src="assets/startup-1-orthopar.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M14 10L25 16.5V29.5L14 36L3 29.5V16.5L14 10Z" stroke="#ffffff" stroke-width="2.4" />
+                          <circle cx="14" cy="23" r="4.5" fill="#ffffff" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">OrthoPAR</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">OrthoPAR emerges Agentic AI champion at IDEALIZE 2026.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read OrthoPAR’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:2">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-11-11-SLASSCOM.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team Spectraleaf at SLASSCOM Xcellerate 2026" class="case-study-card__image" src="assets/startup-2-spectraleaf.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 190 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5 31C5 19 13 11 25 11C25 23 17 31 5 31Z" stroke="#ffffff" stroke-width="2.4" />
+                          <path d="M6 30L18 18" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">Spectraleaf</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Spectraleaf places top 3 among 150+ teams at SLASSCOM Xcellerate.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read Spectraleaf’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:3">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-11-10-IEEE-FYP-Arena-2026.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team ResQ receiving biomedical honors at IEEE FYP Arena 2026" class="case-study-card__image" src="assets/startup-3-resq.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 150 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M3 23H9L12.5 14L17 32L21 20L24 23H28" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">ResQ</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">ResQ earns biomedical podium at IEEE FYP Arena &amp; EXITO 2026.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read ResQ’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:4">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-10-06-National-AI-Awards-2026.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team Kestrel at the National AI Awards 2026" class="case-study-card__image" src="assets/startup-4-kestrel.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 165 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <polygon points="15,10 27,34 15,27 3,34" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">Kestrel</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Team Kestrel wins AI innovation honor at National AI Awards 2026.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read Kestrel’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:5">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-09-15-NetX-2026.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team Smart IV at NetX IoT Challenge 2026" class="case-study-card__image" src="assets/startup-5-smartiv.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 175 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="15" cy="23" r="10" stroke="#ffffff" stroke-width="2.4" />
+                          <path d="M15 17V29M9 23H21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">Smart IV</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Smart IV captures 1st Runner-Up at NetX IoT Challenge 2026.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read Smart IV’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:6">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-10-13-EMINENCE-6.0.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team Invictus at IEEE EMINENCE 6.0" class="case-study-card__image" src="assets/startup-6-invictus.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 170 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="4" y="12" width="22" height="22" rx="4" stroke="#ffffff" stroke-width="2.4" />
+                          <path d="M9 28L15 17L21 28" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">Invictus</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Team Invictus secures 1st Runner-Up at IEEE WIE EMINENCE 6.0.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read Invictus’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+
+                <li class="carousel__item case-study-carousel__item" style="--carousel-item-index:7">
+                  <div class="carousel__inner">
+                    <a class="case-study-card" href="https://www.ce.pdn.ac.lk/news/2026-10-31-HaXtreme-5.0.html" target="_blank" rel="noopener noreferrer">
+                      <div class="case-study-card__media">
+                        <img loading="lazy" width="1328" height="1792" alt="Team AgentZero at HaXtreme 5.0" class="case-study-card__image" src="assets/startup-7-agentzero.jpg" />
+                      </div>
+                      <div class="case-study-card__mediaLogo" aria-hidden="true">
+                        <svg class="case-study-card__logo" viewBox="0 0 180 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="15" cy="23" r="10" stroke="#ffffff" stroke-width="2.4" />
+                          <circle cx="15" cy="23" r="3.5" fill="#ffffff" />
+                          <text x="36" y="29" fill="#ffffff" font-family="Source Sans 3, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em">AgentZero</text>
+                        </svg>
+                      </div>
+                      <h4 class="hds-text case-study-card__title hds-text--md">Team AgentZero earns national podium finish at HaXtreme 5.0.</h4>
+                      <div class="hds-link fake-link case-study-card__link hds-link--callout">
+                        Read AgentZero’s story
+                        <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                      </div>
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <div class="startups__program-card-grid">
+            <a class="startups-program-card startups-program-card--projects" href="https://projects.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer">
+              <div class="startups-program-card__border" aria-hidden="true">
+                <div class="startups-program-card__border-color">
+                  <div class="startups-program-card__border-color-gradient"></div>
+                </div>
+              </div>
+              <div class="startups-program-card__inner">
+                <div class="startups-program-card__content">
+                  <div class="startups-program-card__text">
+                    <span class="startups-program-card__eyebrow">Open-Source Ecosystem &middot; cepdnaclk</span>
+                    <h4 class="startups-program-card__heading">PeraCom Projects program.</h4>
+                    <p class="startups-program-card__desc">Access lab infrastructure, faculty mentorship, and open-source tooling to help turn research into impact.</p>
+                  </div>
+                  <div class="startups-program-card-action">
+                    Browse projects
+                    <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <section class="section startups-section-container aces-launchpad-section" id="aces-launchpad" aria-label="ACES Launchpad">
+    <a class="aces-launchpad" href="https://aces.ce.pdn.ac.lk/" target="_blank" rel="noopener noreferrer">
+      <div class="aces-launchpad__bg" aria-hidden="true"></div>
+      <div class="container aces-launchpad__inner">
+        <div class="aces-launchpad__content">
+          <h2 class="aces-launchpad__title">
+            ACES Launchpad.
+            <span>Prototype, pitch, and get the tools to build, compete, and launch at national tech arenas.</span>
+          </h2>
+          <div class="aces-launchpad__tags" aria-hidden="true">
+            <span>Hackathons</span>
+            <span>ACES Coders</span>
+            <span>Mentorship</span>
+          </div>
+          <span class="aces-launchpad__cta">
+            Explore ACES
+            <span class="hds-nowrap-svg"><svg class="hds-icon hds-icon-hover-arrow" width="5" height="8" fill="none" viewBox="0 0.5 5 8" aria-hidden="true"><g class="arrow-group"><rect class="shaft" x="-10" y="3.375" width="13" height="1.75" fill="currentColor"></rect><path d="M4.84766 3.63379L5.45898 4.25L4.84766 4.86621L1.24219 8.49902L0 7.2666L2.99316 4.24902L0 1.23242L1.24219 0L4.84766 3.63379Z" fill="currentColor"></path></g></svg></span>
+          </span>
+        </div>
+
+        <div class="aces-launchpad__visual">
+          <svg class="aces-logo-svg" viewBox="0 0 520 200" fill="none" role="img" aria-label="ACES logo">
+            <defs>
+              <linearGradient id="aces-orange-grad" x1="20" y1="15" x2="175" y2="185" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF7A18"/>
+                <stop offset="55%" stop-color="#FF5500"/>
+                <stop offset="100%" stop-color="#E63E00"/>
+              </linearGradient>
+            </defs>
+            <g class="aces-piece aces-piece--top-left">
+              <path d="M 102 36 L 130 48 C 110 88, 74 114, 14 118 C 60 105, 86 76, 102 36 Z" fill="url(#aces-orange-grad)"/>
+            </g>
+            <g class="aces-piece aces-piece--right">
+              <path d="M 158 10 C 138 66, 144 112, 186 132 L 160 150 C 122 120, 122 66, 158 10 Z" fill="url(#aces-orange-grad)"/>
+            </g>
+            <g class="aces-piece aces-piece--bottom">
+              <path d="M 56 132 C 102 128, 144 148, 186 184 C 144 162, 106 154, 60 158 Z" fill="url(#aces-orange-grad)"/>
+            </g>
+            <text class="aces-wordmark" x="206" y="138" fill="#FFFFFF" font-family="'Source Sans 3', system-ui, -apple-system, sans-serif" font-size="112" font-weight="400" letter-spacing="-3">aces</text>
+          </svg>
+        </div>
+      </div>
+    </a>
+  </section>
+
+    <!-- 06 · Operate & Reference: Secondary Info Slide-Sidebar Hub -->
+    <section class="section section--stone info-hub-section" id="more" aria-labelledby="more-heading">
+      <div class="container">
+        <div class="info-hub__header">
+          <div>
+            <span class="section-tag">Secondary Info</span>
+            <h2 class="section-title" id="more-heading">Portals, Community &amp; Department Details</h2>
+            <p class="section-lead">
+              Supporting portals, faculty mentorship, student voices, and department heritage, organized in a clean interactive sidebar.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-hub" id="info-hub">
+          <nav class="info-hub__sidebar" role="tablist" aria-label="Secondary Information Categories" aria-orientation="vertical">
+            <button
+              type="button"
+              class="info-sidebar__item is-active"
+              id="resources"
+              role="tab"
+              aria-selected="true"
+              aria-controls="info-panel-resources"
+              data-info-target="info-panel-resources"
+            >
+              <span class="info-sidebar__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+              </span>
+              <span class="info-sidebar__text">
+                <span class="info-sidebar__title">Portals &amp; Everyday Tools</span>
+                <span class="info-sidebar__summary">FEeLS, Projects, People, FAQ, GitHub &amp; Webmail</span>
+              </span>
+              <span class="info-sidebar__chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+
+            <button
+              type="button"
+              class="info-sidebar__item"
+              id="community"
+              role="tab"
+              aria-selected="false"
+              aria-controls="info-panel-community"
+              data-info-target="info-panel-community"
+            >
+              <span class="info-sidebar__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+              <span class="info-sidebar__text">
+                <span class="info-sidebar__title">Faculty Mentorship &amp; ACES Culture</span>
+                <span class="info-sidebar__summary">Staff guidance, ACES initiatives &amp; Seminar Series</span>
+              </span>
+              <span class="info-sidebar__chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+
+            <button
+              type="button"
+              class="info-sidebar__item"
+              id="voices"
+              role="tab"
+              aria-selected="false"
+              aria-controls="info-panel-voices"
+              data-info-target="info-panel-voices"
+            >
+              <span class="info-sidebar__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="info-sidebar__text">
+                <span class="info-sidebar__title">Stories &amp; Voices</span>
+                <span class="info-sidebar__summary">Undergraduate, postgraduate &amp; faculty perspectives</span>
+              </span>
+              <span class="info-sidebar__chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+
+            <button
+              type="button"
+              class="info-sidebar__item"
+              id="mission"
+              role="tab"
+              aria-selected="false"
+              aria-controls="info-panel-mission"
+              data-info-target="info-panel-mission"
+            >
+              <span class="info-sidebar__icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+              <span class="info-sidebar__text">
+                <span class="info-sidebar__title">About PeraCom, Mission</span>
+                <span class="info-sidebar__summary">Department overview, philosophy &amp; official portal</span>
+              </span>
+              <span class="info-sidebar__chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+            </button>
+          </nav>
+
+          <div class="info-hub__stage">
+            <div class="info-stage__panel is-active" id="info-panel-resources" role="tabpanel" aria-labelledby="resources">
+                            <h3 class="info-stage__heading">Portals &amp; Everyday Tools</h3>
+              <div class="resource-grid info-resource-grid">
+                <a href="https://feels.pdn.ac.lk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">FEeLS eLearning</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Course materials, assignments &amp; lecture portals</span>
+                </a>
+                <a href="https://projects.ce.pdn.ac.lk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">Projects Portal</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Browse all student &amp; capstone engineering projects</span>
+                </a>
+                <a href="https://people.ce.pdn.ac.lk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">People Directory</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Academic staff, researchers, alumni &amp; students</span>
+                </a>
+                <a href="https://faq.ce.pdn.ac.lk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">Department FAQ</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Guides, academic advising &amp; lab access</span>
+                </a>
+                <a href="https://github.com/cepdnaclk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">GitHub Organization</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Open-source repositories at cepdnaclk</span>
+                </a>
+                <a href="https://webmail.pdn.ac.lk/" class="resource-tile info-portal-card" target="_blank" rel="noopener noreferrer">
+                  <div class="info-portal-card__top">
+                    <span class="resource-tile__title">PDN Webmail</span>
+                    <span class="info-portal-card__ext" aria-hidden="true">&nearr;</span>
+                  </div>
+                  <span class="resource-tile__desc">Official University of Peradeniya email</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="info-stage__panel" id="info-panel-community" role="tabpanel" aria-labelledby="community" hidden>
+                            <h3 class="info-stage__heading">Faculty Mentorship &amp; ACES Student Culture</h3>
+              <div class="feature-split">
+                <div class="feature-split__card feature-split__card--surface">
+                  <span class="section-tag">Our Faculty</span>
+                  <h4 class="subsection-heading">Dedicated Mentors &amp; Researchers</h4>
+                  <p>
+                    Our academic staff includes Ph.D. graduates and researchers from leading global universities who mentor
+                    undergraduates in active research, open-source tooling, and international competitions.
+                  </p>
+                  <a href="https://people.ce.pdn.ac.lk/" class="text-link" target="_blank" rel="noopener noreferrer">
+                    Meet Our People
+                  </a>
+                </div>
+
+                <div class="feature-split__card feature-split__card--surface feature-split__card--accent">
+                  <span class="section-tag">Community &amp; Culture</span>
+                  <h4 class="subsection-heading">Removing Barriers to Excellence</h4>
+                  <p>
+                    Through ACES (Association of Computer Engineering Students), peer-led coding bootcamps, and the PeraCom
+                    Seminar Series, every student is empowered to innovate, collaborate, and lead.
+                  </p>
+                  <a href="https://faq.ce.pdn.ac.lk/" class="text-link" target="_blank" rel="noopener noreferrer">
+                    Student FAQ &amp; Support
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-stage__panel" id="info-panel-voices" role="tabpanel" aria-labelledby="voices" hidden>
+                            <h3 class="info-stage__heading">Stories &amp; Voices</h3>
+              <div class="voices-carousel voices-carousel--compact info-voices-card" aria-roledescription="carousel">
+                <div class="voices-carousel__body" id="voice-body">
+                  <blockquote class="voices-carousel__quote" id="voice-quote">
+                    “Working alongside PeraCom faculty and peers taught me how to take an idea from bare-metal hardware all the
+                    way to a scalable cloud platform."
+                  </blockquote>
+                  <div class="voices-carousel__author">
+                    <strong id="voice-name">Undergraduate Researcher</strong>
+                    <span id="voice-role">B.Sc.Eng. Computer Engineering, University of Peradeniya</span>
+                  </div>
+                </div>
+
+                <div class="voices-carousel__controls">
+                  <button type="button" class="carousel-btn" id="voice-prev" aria-label="Previous story">&larr;</button>
+                  <div class="carousel-dots" id="voice-dots" role="tablist" aria-label="Select story"></div>
+                  <button type="button" class="carousel-btn" id="voice-next" aria-label="Next story"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-stage__panel" id="info-panel-mission" role="tabpanel" aria-labelledby="mission" hidden>
+                            <h3 class="info-stage__heading">Preparing Our Students to Make Meaningful Contributions to the World</h3>
+              <div class="info-mission__body">
+                <p>
+                  The Department of Computer Engineering (PeraCom) at the University of Peradeniya unites deep foundations in
+                  computer science, hardware architecture, and systems engineering with hands-on innovation.
+                </p>
+                <p>
+                  From embedded IoT devices and intelligent edge systems to large-scale distributed software, our students
+                  and faculty collaborate across disciplines to solve real-world challenges in Sri Lanka and beyond.
+                </p>
+                <a href="https://www.ce.pdn.ac.lk/" class="stanford-research__cta" target="_blank" rel="noopener noreferrer">
+                  Visit Official Department Portal
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer (PeraCom + UoP) -->
+  <footer class="site-footer" id="footer" aria-label="Site Footer">
+    <div class="l-container site-footer__container">
+      <div class="site-footer__row site-footer__row--top">
+        <div class="site-footer__info">
+          <h2 class="site-footer__info-heading">Contact</h2>
+          <address class="site-footer__address">
+            <p>
+              Department of Computer Engineering,<br />
+              Faculty of Engineering,<br />
+              University of Peradeniya,<br />
+              Peradeniya, 20400<br />
+              Sri Lanka
+            </p>
+            <p>
+              <a href="mailto:headce@eng.pdn.ac.lk" class="footer-nav__action">headce@eng.pdn.ac.lk</a>
+            </p>
+            <p>
+              <a href="tel:+94812393470" class="footer-nav__action">+94 81 2393470</a>
+            </p>
+            <p>
+              <a href="tel:+94812393914" class="footer-nav__action">+94 81 2393914</a>
+            </p>
+          </address>
+        </div>
+
+        <div class="site-footer__row site-footer__row--navigation">
+          <div class="site-footer__menu-col">
+            <h2 class="site-footer__menu-heading">PeraCom</h2>
+            <nav class="site-footer__nav" aria-label="PeraCom Navigation">
+              <ol class="site-footer__nav-list">
+                <li class="footer-nav__item">
+                  <a href="programs.html" class="footer-nav__action">Programs</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://www.ce.pdn.ac.lk/academics/" class="footer-nav__action">Academics</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://www.ce.pdn.ac.lk/research/" class="footer-nav__action">Research</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://projects.ce.pdn.ac.lk/" class="footer-nav__action">Projects</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://www.ce.pdn.ac.lk/news/" class="footer-nav__action">News &amp; Events</a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="site-footer__menu-col">
+            <h2 class="site-footer__menu-heading">Portals &amp; Community</h2>
+            <nav class="site-footer__nav" aria-label="Portals and Community Navigation">
+              <ol class="site-footer__nav-list">
+                <li class="footer-nav__item">
+                  <a href="https://people.ce.pdn.ac.lk/" class="footer-nav__action">People Directory</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://aces.ce.pdn.ac.lk/" class="footer-nav__action">ACES</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://faq.ce.pdn.ac.lk/" class="footer-nav__action">Department FAQ</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://github.com/cepdnaclk/" class="footer-nav__action">GitHub</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://www.youtube.com/channel/UCK3iLe5Mt5eEHTlviEfZVkg" class="footer-nav__action">PeraCom Seminars</a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="site-footer__menu-col">
+            <h2 class="site-footer__menu-heading">University</h2>
+            <nav class="site-footer__nav" aria-label="University Navigation">
+              <ol class="site-footer__nav-list">
+                <li class="footer-nav__item">
+                  <a href="https://www.pdn.ac.lk/" class="footer-nav__action">University of Peradeniya</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://eng.pdn.ac.lk/" class="footer-nav__action">Faculty of Engineering</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://feels.pdn.ac.lk/" class="footer-nav__action">FEeLS eLearning</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://webmail.pdn.ac.lk/" class="footer-nav__action">PDN Webmail</a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+
+          <div class="site-footer__menu-col">
+            <h2 class="site-footer__menu-heading">Get In Touch</h2>
+            <nav class="site-footer__nav" aria-label="Get In Touch Navigation">
+              <ol class="site-footer__nav-list">
+                <li class="footer-nav__item">
+                  <a href="https://www.pdn.ac.lk/Contact-Us" class="footer-nav__action">Contact Us</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://ce.pdn.ac.lk/map/" class="footer-nav__action">Maps &amp; Directions</a>
+                </li>
+                <li class="footer-nav__item">
+                  <a href="https://www.pdn.ac.lk/Vacancies" class="footer-nav__action">Vacancies</a>
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__row site-footer__row--secondary">
+        <div class="site-footer__copyright">
+          <p>Copyright &copy; <span id="copyright-year">2026</span> Department of Computer Engineering, University of Peradeniya</p>
+        </div>
+
+        <div class="site-footer__logo">
+          <div class="site-footer__logo-pair">
+            <a
+              href="https://www.pdn.ac.lk/"
+              class="site-footer__logo-link site-footer__logo-link--uop"
+              aria-label="University of Peradeniya Home"
+            >
+              <img src="assets/uop-logo.png" alt="University of Peradeniya" />
+            </a>
+            <span class="site-footer__logo-divider" aria-hidden="true"></span>
+            <a
+              href="https://www.ce.pdn.ac.lk/"
+              class="site-footer__logo-link site-footer__logo-link--peracom"
+              aria-label="PeraCom Home"
+            >
+              <img src="assets/peracom-logo.png" alt="PeraCom" />
+            </a>
+          </div>
+        </div>
+
+        <div class="site-footer__social">
+          <div class="social-follow">
+            <ul class="social-follow__list">
+              <li class="social-follow__item">
+                <a
+                  href="https://www.instagram.com/peracom__/"
+                  class="social-follow__anchor"
+                  data-social="instagram"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  title="Instagram"
+                >
+                  <span>Instagram</span>
+                  <img src="assets/Instagram.svg" alt="" aria-hidden="true" />
+                </a>
+              </li>
+              <li class="social-follow__item">
+                <a
+                  href="https://www.tiktok.com/@peracom__?_t=ZS-8vF9rsdQG4l&_r=1"
+                  class="social-follow__anchor"
+                  data-social="tiktok"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  title="TikTok"
+                >
+                  <span>TikTok</span>
+                  <img src="assets/TikTok.svg" alt="" aria-hidden="true" />
+                </a>
+              </li>
+              <li class="social-follow__item">
+                <a
+                  href="https://www.linkedin.com/school/university-of-peradeniya/"
+                  class="social-follow__anchor"
+                  data-social="linkedin"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  title="LinkedIn"
+                >
+                  <span>LinkedIn</span>
+                  <img src="assets/LinkedIn.svg" alt="" aria-hidden="true" />
+                </a>
+              </li>
+              <li class="social-follow__item">
+                <a
+                  href="https://www.facebook.com/search/top?q=PeraCom"
+                  class="social-follow__anchor"
+                  data-social="facebook"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  title="Facebook"
+                >
+                  <span>Facebook</span>
+                  <img src="assets/Facebook.svg" alt="" aria-hidden="true" />
+                </a>
+              </li>
+              <li class="social-follow__item">
+                <a
+                  href="https://www.youtube.com/channel/UCK3iLe5Mt5eEHTlviEfZVkg"
+                  class="social-follow__anchor"
+                  data-social="youtube"
+                  rel="me noopener noreferrer"
+                  target="_blank"
+                  title="YouTube"
+                >
+                  <span>YouTube</span>
+                  <img src="assets/YouTube.svg" alt="" aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
